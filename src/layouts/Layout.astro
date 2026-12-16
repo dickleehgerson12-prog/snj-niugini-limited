@@ -4,14 +4,18 @@ import '../styles/global.css';
 export interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title,
   description = 'GEE & SONS INVESTMENT LIMITED — Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby.',
+  image = '/og-image.png',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(image, Astro.site);
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
@@ -27,10 +31,56 @@ const navLinks = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={description} />
-    <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary Meta Tags -->
     <title>{title} | GEE &amp; SONS INVESTMENT LIMITED</title>
+    <meta name="title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta name="description" content={description} />
+    <meta name="author" content="GEE & SONS INVESTMENT LIMITED" />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:site_name" content="GEE & SONS INVESTMENT LIMITED" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Structured Data (Organization) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "GEE & SONS INVESTMENT LIMITED",
+      "url": "https://geeandsons.com.pg",
+      "logo": "https://geeandsons.com.pg/favicon.svg",
+      "description": "100% Papua New Guinean owned diversified enterprise based in Port Moresby.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Gerehu Stage 2",
+        "addressLocality": "Port Moresby",
+        "addressRegion": "National Capital District",
+        "addressCountry": "PG"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+675-7343-5622",
+        "contactType": "customer service",
+        "email": "geeandsons@gmail.com",
+        "areaServed": "PG",
+        "availableLanguage": ["English", "Tok Pisin"]
+      },
+      "sameAs": []
+    })} />
   </head>
   <body class="bg-brand-white text-brand-text font-sans antialiased flex flex-col min-h-screen">
 

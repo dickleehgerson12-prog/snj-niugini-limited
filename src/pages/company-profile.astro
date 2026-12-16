@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const divisions = [
+  { name: 'Logistics', desc: 'Freight coordination, domestic transportation, warehousing, procurement support and courier services.' },
+  { name: 'Real Estate & Property Services', desc: 'Property sales, leasing, property management, facilities management and property development support.' },
+  { name: 'Construction', desc: 'Building construction, civil works, renovations, maintenance, materials supply, equipment coordination and project management.' },
+  { name: 'Professional Services', desc: 'Business consultancy, administrative support, bookkeeping, HR administration, project support, tender documentation and training coordination.' },
+  { name: 'Wholesale & Retail', desc: 'General merchandise, office supplies, industrial supplies, imports, exports, distribution and online retail.' },
+  { name: 'Technology Solutions & Electronic Products', desc: 'Computers, networking, servers, cloud services, CCTV, access control, telecommunications, audiovisual solutions and managed IT services.' },
+  { name: 'Automotive Dealership', desc: 'Vehicle sales, vehicle imports, spare parts, maintenance, repairs, fleet support and vehicle rental.' },
+  { name: 'Other Products & Services', desc: 'Solar products, industrial supplies, furniture, cleaning products, education and healthcare procurement, commercial agency, general trading and agricultural products.' },
+];
+---
+
+<Layout title="Company Profile" description="Downloadable company profile for GEE & SONS INVESTMENT LIMITED — overview, ownership, mission, vision, values, and business divisions.">
+
+  <section class="bg-brand-dark text-brand-white py-16 print:bg-white print:text-black">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between mb-6">
+        <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em] print:text-black">Company Profile</span>
+        <button onclick="window.print()" class="print:hidden bg-brand-accent hover:bg-orange-600 text-brand-white font-bold text-sm px-5 py-2.5 rounded-md transition-colors">
+          Download / Print as PDF
+        </button>
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-white print:text-black leading-tight">
+        GEE &amp; SONS INVESTMENT LIMITED
+      </h1>
+      <p class="mt-4 text-lg text-gray-300 print:text-gray-700">Company Profile · 2026</p>
+    </div>
+  </section>
+
+  <article class="bg-brand-white py-16 print:py-8">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 print:space-y-6">
+
+      <!-- Overview -->
+      <section>
+        <h2 class="text-2xl font-extrabold text-brand-dark border-b-2 border-brand-accent pb-2 mb-4 print:text-xl">Company Overview</h2>
+        <p class="text-brand-text leading-relaxed mb-3">
+          GEE &amp; SONS INVESTMENT LIMITED is a registered Papua New Guinean limited liability company, supported by an IPA registration certificate and a Tax Identification Number certificate. The company is 100% nationally owned and is initially operating from Port Moresby, National Capital District.
+        </p>
+        <p class="text-brand-text leading-relaxed">
+          The company intends to develop a diversified business model with interests across multiple commercial sectors. Its initial market focus is Port Moresby and the National Capital District, with plans to expand into other provinces of Papua New Guinea and eventually explore regional and international opportunities.
+        </p>
+      </section>
+
+      <!-- Corporate Facts -->
+      <section>
+        <h2 class="text-2xl font-extrabold text-brand-dark border-b-2 border-brand-accent pb-2 mb-4 print:text-xl">Corporate Facts</h2>
+        <table class="w-full text-sm">
+          <tbody class="divide-y divide-gray-200">
+            <tr><td class="py-2 text-brand-text font-medium w-1/2">Legal Name</td><td class="py-2 text-brand-dark font-semibold">GEE &amp; SONS INVESTMENT LIMITED</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Registration</td><td class="py-2 text-brand-dark font-semibold">PNG Limited Liability Company</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Ownership</td><td class="py-2 text-brand-dark font-semibold">100% Papua New Guinean</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Compliance</td><td class="py-2 text-brand-dark font-semibold">IPA &amp; TIN Registered</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Initial Location</td><td class="py-2 text-brand-dark font-semibold">Gerehu Stage 2, Port Moresby, NCD</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Shareholders</td><td class="py-2 text-brand-dark font-semibold">Jimmy Andy (50%), Manu Joe (25%), Charlie Doe (25%)</td></tr>
+            <tr><td class="py-2 text-brand-text font-medium">Corporate Tagline</td><td class="py-2 text-brand-dark font-semibold">Building Opportunities. Delivering Solutions.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Mission & Vision -->
+      <section>
+        <h2 class="text-2xl font-extrabold text-brand-dark border-b-2 border-brand-accent pb-2 mb-4 print:text-xl">Mission &amp; Vision</h2>
+        <div class="space-y-4">
+          <div>
+            <h3 class="text-sm font-bold text-brand-accent uppercase tracking-wider mb-1">Mission</h3>
+            <p class="text-brand-text leading-relaxed italic">"To deliver integrated, reliable and client-focused solutions across diverse industries, empowering businesses and communities through quality services, operational excellence, integrity and sustainable value creation."</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-brand-accent uppercase tracking-wider mb-1">Vision</h3>
+            <p class="text-brand-text leading-relaxed italic">"To become PNG's leading diversified business solutions provider by 2040, setting the benchmark for excellence, innovation and reliability while driving sustainable economic growth and development nationwide."</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Values -->
+      <section>
+        <h2 class="text-2xl font-extrabold text-brand-dark border-b-2 border-brand-accent pb-2 mb-4 print:text-xl">Core Values</h2>
+        <ol class="list-decimal pl-5 space-y-1 text-brand-text text-sm">
+          <li>Integrity and Honesty</li>
+          <li>Excellence and Quality</li>
+          <li>Customer Focus and Satisfaction</li>
+          <li>Accountability and Responsibility</li>
+          <li>Innovation and Continuous Improvement</li>
+          <li>Teamwork and Respect</li>
+          <li>National Pride and Community Development</li>
+          <li>Sustainability and Long-Term Value Creation</li>
+        </ol>
+      </section>
+
+      <!-- Business Divisions -->
+      <section>
+        <h2 class="text-2xl font-extrabold text-brand-dark border-b-2 border-brand-accent pb-2 mb-4 print:text-xl">Business Divisions (Under Development)</h2>
+        <div class="space-y-3">
+          {divisions.map((d) => (
+            <div class="border-l-4 border-brand-accent pl-4">
+              <h3 class="text-base font-bold text-brand-dark">{d.name}</h3>
+              <p class="text-sm text-brand-text mt-1">{d.desc}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 text-xs text-gray-500 italic">
+          All business divisions described above are currently under development. Forward-looking statements do not represent current operational capabilities.
+        </p>
+      </section>
+
+      <!-- Contact -->
+      <section class="bg-brand-light rounded-lg p-6 print:bg-gray-50">
+        <h2 class="text-lg font-extrabold text-brand-dark mb-3">Contact</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <div class="text-xs text-brand-text uppercase tracking-wide mb-1">Office</div>
+            <div class="text-brand-dark font-medium">Gerehu Stage 2, Port Moresby, NCD</div>
+          </div>
+          <div>
+            <div class="text-xs text-brand-text uppercase tracking-wide mb-1">Phone / WhatsApp</div>
+            <div class="text-brand-dark font-medium">+675 7343 5622</div>
+          </div>
+          <div>
+            <div class="text-xs text-brand-text uppercase tracking-wide mb-1">Email</div>
+            <div class="text-brand-dark font-medium">geeandsons@gmail.com</div>
+          </div>
+          <div>
+            <div class="text-xs text-brand-text uppercase tracking-wide mb-1">Website</div>
+            <div class="text-brand-dark font-medium">geeandsons.com.pg</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="text-center pt-8 border-t border-gray-200 print:pt-4">
+        <p class="text-xs text-gray-500">© {new Date().getFullYear()} GEE &amp; SONS INVESTMENT LIMITED. All Rights Reserved.</p>
+      </div>
+    </div>
+  </article>
+
+  <style>
+    @media print {
+      header, footer, .print\:hidden { display: none !important; }
+      body { background: white !important; }
+      main { padding: 0 !important; }
+    }
+  </style>
+
+</Layout>
