@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-accent: #FF5E14;
+  --color-brand-dark: #0B1528;
+  --color-brand-surface: #162238;
+  --color-brand-text: #5A6577;
+  --color-brand-light: #F4F6F9;
+  --color-brand-white: #FFFFFF;
+  --font-sans: 'Inter', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-brand-white text-brand-text font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-brand-dark font-bold;
+  }
+}
