@@ -1,0 +1,61 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title="News & Updates" description="Company announcements, business updates, expansion news, and corporate milestones from GEE & SONS INVESTMENT LIMITED.">
+
+  <section class="bg-brand-dark text-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">News &amp; Updates</span>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-extrabold text-brand-white leading-tight">
+        Company announcements and updates.
+      </h1>
+      <p class="mt-4 text-lg text-gray-300 max-w-2xl">
+        Stay informed about GEE &amp; SONS INVESTMENT LIMITED — announcements, business updates, expansion news, and corporate milestones.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {articles.length === 0 ? (
+        <div class="bg-brand-light rounded-lg p-8 text-center text-brand-text">
+          No news has been published yet. Please check back soon.
+        </div>
+      ) : (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {articles.map((a) => (
+            <a
+              href={`/news/${a.id}`}
+              class="group bg-brand-light rounded-lg p-6 hover:shadow-lg transition-shadow border-t-4 border-brand-accent flex flex-col"
+            >
+              <div class="flex items-center gap-2 mb-3">
+                <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">
+                  {a.data.category}
+                </span>
+                {a.data.featured && (
+                  <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-white bg-brand-dark px-2.5 py-1 rounded">
+                    Featured
+                  </span>
+                )}
+              </div>
+              <h2 class="text-lg font-bold text-brand-dark group-hover:text-brand-accent transition-colors leading-snug">
+                {a.data.title}
+              </h2>
+              <p class="mt-2 text-sm text-brand-text leading-relaxed flex-grow">{a.data.excerpt}</p>
+              <div class="mt-4 text-xs text-gray-500">{fmtDate(a.data.date)}</div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+</Layout>

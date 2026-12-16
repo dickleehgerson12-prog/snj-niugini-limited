@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import EnquiryForm from '../components/EnquiryForm.astro';
+
+const FORMSPREE_CAREERS = 'https://formspree.io/f/YOUR_FORM_ID';
+
+const jobs = (await getCollection('careers'))
+  .filter((j) => j.data.status === 'open')
+  .sort((a, b) => b.data.postedDate.valueOf() - a.data.postedDate.valueOf());
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title="Careers" description="Employment opportunities and expressions of interest at GEE & SONS INVESTMENT LIMITED.">
+
+  <section class="bg-brand-dark text-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Careers</span>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-extrabold text-brand-white leading-tight">
+        Build your future with GEE &amp; SONS.
+      </h1>
+      <p class="mt-4 text-lg text-gray-300 max-w-2xl">
+        We welcome expressions of interest from skilled Papua New Guinean professionals who would like to be considered for future opportunities across our developing business divisions.
+      </p>
+    </div>
+  </section>
+
+  <!-- OPEN POSITIONS / EXPRESSIONS OF INTEREST -->
+  <section class="bg-brand-light py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">Current Opportunities</h2>
+        <p class="mt-2 text-brand-text">
+          The following openings and expressions of interest are currently listed.
+        </p>
+      </div>
+
+      {jobs.length === 0 ? (
+        <div class="bg-brand-white rounded-lg p-8 text-center text-brand-text">
+          No opportunities are currently listed. Please check back soon, or submit an expression of interest below.
+        </div>
+      ) : (
+        <div class="space-y-4">
+          {jobs.map((job) => (
+            <a
+              href={`/careers/${job.id}`}
+              class="block bg-brand-white rounded-lg p-6 shadow-sm hover:shadow-md transition-shadow border-l-4 border-brand-accent"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                <div>
+                  <h3 class="text-lg font-bold text-brand-dark">{job.data.title}</h3>
+                  <p class="text-sm text-brand-text mt-1">{job.data.summary}</p>
+                  <div class="flex flex-wrap gap-2 mt-3">
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">
+                      {job.data.employmentType}
+                    </span>
+                    {job.data.department && (
+                      <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-dark bg-gray-100 px-2.5 py-1 rounded">
+                        {job.data.department}
+                      </span>
+                    )}
+                    <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-gray-600 bg-gray-100 px-2.5 py-1 rounded">
+                      {job.data.location}
+                    </span>
+                  </div>
+                </div>
+                <div class="text-sm text-gray-500 sm:text-right shrink-0">
+                  <div>Posted {fmtDate(job.data.postedDate)}</div>
+                  {job.data.closingDate && <div>Closes {fmtDate(job.data.closingDate)}</div>}
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- APPLICATION / EOI FORM -->
+  <section class="bg-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div class="lg:col-span-2 bg-brand-light rounded-xl p-8">
+          <h2 class="text-2xl font-extrabold text-brand-dark mb-2">Submit an Expression of Interest</h2>
+          <p class="text-sm text-brand-text mb-6">
+            Not seeing a specific vacancy? Submit your details below and we will retain your expression of interest for future consideration. Please attach your CV or resume where available.
+          </p>
+          <EnquiryForm endpoint={FORMSPREE_CAREERS} formType="contact" />
+        </div>
+
+        <aside class="space-y-6">
+          <div class="bg-brand-dark text-brand-white rounded-lg p-6">
+            <h3 class="text-lg font-bold text-brand-white mb-3">Recruitment Principles</h3>
+            <ul class="space-y-3 text-sm text-gray-300">
+              <li>• Fair and equitable consideration of all applicants</li>
+              <li>• Confidential handling of personal information</li>
+              <li>• Respectful communication with every applicant</li>
+            </ul>
+          </div>
+
+          <div class="bg-brand-light rounded-lg p-6 border-t-4 border-brand-accent">
+            <h3 class="text-sm font-bold text-brand-dark uppercase tracking-wider mb-3">Privacy</h3>
+            <p class="text-sm text-brand-text leading-relaxed">
+              Information provided in your expression of interest will be used solely for recruitment purposes in accordance with our
+              <a href="/privacy" class="text-brand-accent hover:underline font-semibold">Privacy Notice</a>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</Layout>

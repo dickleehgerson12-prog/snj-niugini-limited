@@ -18,4 +18,29 @@ const businesses = defineCollection({
   }),
 });
 
-export const collections = { businesses };
+const news = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    category: z.enum(['Announcement', 'Business Update', 'Expansion', 'Industry', 'Community', 'Careers', 'Milestone']).default('Announcement'),
+    excerpt: z.string(),
+    featured: z.boolean().default(false),
+  }),
+});
+
+const careers = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/careers' }),
+  schema: z.object({
+    title: z.string(),
+    department: z.string().optional(),
+    location: z.string().default('Port Moresby, NCD'),
+    employmentType: z.enum(['Full-time', 'Part-time', 'Contract', 'Internship', 'Expression of Interest']).default('Expression of Interest'),
+    postedDate: z.coerce.date(),
+    closingDate: z.coerce.date().optional(),
+    status: z.enum(['open', 'closed']).default('open'),
+    summary: z.string(),
+  }),
+});
+
+export const collections = { businesses, news, careers };

@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found" description="The page you are looking for could not be found.">
+
+  <section class="bg-brand-dark text-brand-white py-24">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="text-brand-accent text-7xl font-extrabold">404</div>
+      <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold text-brand-white">Page not found</h1>
+      <p class="mt-4 text-gray-300">The page you are looking for may have been moved or no longer exists.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Return to Homepage</a>
+        <a href="/contact" class="border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>

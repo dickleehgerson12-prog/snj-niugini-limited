@@ -1,0 +1,58 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('news');
+  return articles.map((article) => ({
+    params: { slug: article.id },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'news'>;
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const a = article.data;
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title={a.title} description={a.excerpt}>
+
+  <section class="bg-brand-dark text-brand-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-gray-400 mb-6">
+        <a href="/" class="hover:text-brand-accent">Home</a>
+        <span class="mx-2">/</span>
+        <a href="/news" class="hover:text-brand-accent">News</a>
+        <span class="mx-2">/</span>
+        <span class="text-gray-200">{a.title}</span>
+      </nav>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/15 px-2.5 py-1 rounded">
+          {a.category}
+        </span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-brand-white leading-tight">{a.title}</h1>
+      <p class="mt-3 text-sm text-gray-400">{fmtDate(a.date)}</p>
+    </div>
+  </section>
+
+  <article class="bg-brand-white py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="prose prose-slate max-w-none prose-headings:text-brand-dark prose-p:text-brand-text prose-a:text-brand-accent prose-strong:text-brand-dark">
+        <Content />
+      </div>
+
+      <div class="mt-12 pt-8 border-t border-gray-200">
+        <a href="/news" class="text-sm font-semibold text-brand-accent hover:underline">&larr; Back to News</a>
+      </div>
+    </div>
+  </article>
+
+</Layout>

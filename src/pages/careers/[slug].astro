@@ -1,0 +1,78 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+
+const FORMSPREE_CAREERS = 'https://formspree.io/f/YOUR_FORM_ID';
+
+export async function getStaticPaths() {
+  const jobs = await getCollection('careers');
+  return jobs.map((job) => ({
+    params: { slug: job.id },
+    props: { job },
+  }));
+}
+
+interface Props {
+  job: CollectionEntry<'careers'>;
+}
+
+const { job } = Astro.props;
+const { Content } = await render(job);
+const j = job.data;
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<Layout title={`${j.title} — Careers`} description={j.summary}>
+
+  <section class="bg-brand-dark text-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="text-sm text-gray-400 mb-6">
+        <a href="/" class="hover:text-brand-accent">Home</a>
+        <span class="mx-2">/</span>
+        <a href="/careers" class="hover:text-brand-accent">Careers</a>
+        <span class="mx-2">/</span>
+        <span class="text-gray-200">{j.title}</span>
+      </nav>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-white leading-tight">{j.title}</h1>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/15 px-2.5 py-1 rounded">
+          {j.employmentType}
+        </span>
+        {j.department && (
+          <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-gray-200 bg-brand-surface px-2.5 py-1 rounded">
+            {j.department}
+          </span>
+        )}
+        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-gray-200 bg-brand-surface px-2.5 py-1 rounded">
+          {j.location}
+        </span>
+      </div>
+      <p class="mt-4 text-sm text-gray-400">
+        Posted {fmtDate(j.postedDate)}{j.closingDate ? ` · Closes ${fmtDate(j.closingDate)}` : ''}
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-brand-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="lg:col-span-2">
+        <div class="prose prose-slate max-w-none prose-headings:text-brand-dark prose-p:text-brand-text prose-strong:text-brand-dark">
+          <Content />
+        </div>
+      </div>
+      <aside>
+        <div class="bg-brand-light rounded-xl p-6">
+          <h2 class="text-lg font-extrabold text-brand-dark mb-3">Apply for this role</h2>
+          <p class="text-sm text-brand-text mb-4">
+            Submit your details below with your CV or resume attached.
+          </p>
+          <EnquiryForm endpoint={FORMSPREE_CAREERS} formType="contact" />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</Layout>
