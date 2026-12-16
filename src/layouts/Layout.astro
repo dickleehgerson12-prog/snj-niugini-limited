@@ -1,0 +1,236 @@
+---
+import '../styles/global.css';
+
+export interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'GEE & SONS INVESTMENT LIMITED — Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby.',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/about', label: 'About Us' },
+  { href: '/businesses', label: 'Our Businesses' },
+  { href: '/news', label: 'News' },
+  { href: '/careers', label: 'Careers' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | GEE &amp; SONS INVESTMENT LIMITED</title>
+  </head>
+  <body class="bg-brand-white text-brand-text font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- HEADER -->
+    <header class="bg-brand-dark text-brand-white sticky top-0 z-50 shadow-lg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+
+          <!-- LOGO -->
+          <a href="/" class="flex items-center gap-3 shrink-0" aria-label="GEE & SONS Investment Limited — Home">
+            <div class="w-12 h-12 rounded-full bg-brand-dark border-2 border-brand-accent flex items-center justify-center">
+              <span class="text-brand-accent font-extrabold text-lg tracking-tight">G&amp;S</span>
+            </div>
+            <div class="hidden sm:block leading-tight">
+              <div class="text-brand-white font-extrabold text-lg tracking-wide">GEE &amp; SONS</div>
+              <div class="text-brand-accent text-[10px] font-semibold tracking-[0.2em] uppercase">Investment Limited</div>
+            </div>
+          </a>
+
+          <!-- DESKTOP NAV -->
+          <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+            {navLinks.map((link) => {
+              const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+              return (
+                <a
+                  href={link.href}
+                  class:list={[
+                    'px-4 py-2 text-sm font-semibold rounded-md transition-colors',
+                    isActive
+                      ? 'text-brand-accent bg-brand-surface'
+                      : 'text-gray-200 hover:text-brand-accent hover:bg-brand-surface',
+                  ]}
+                >
+                  {link.label}
+                </a>
+              );
+            })}
+          </nav>
+
+          <!-- CTA + MOBILE TOGGLE -->
+          <div class="flex items-center gap-3">
+            <a
+              href="/quotation"
+              class="hidden md:inline-flex items-center bg-brand-accent hover:bg-orange-600 text-brand-white text-sm font-bold px-5 py-2.5 rounded-md transition-colors"
+            >
+              Request a Quotation
+            </a>
+
+            <!-- Mobile menu button (JS below) -->
+            <button
+              id="mobile-menu-btn"
+              type="button"
+              class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-200 hover:text-brand-accent hover:bg-brand-surface focus:outline-none"
+              aria-label="Toggle navigation menu"
+              aria-expanded="false"
+            >
+              <svg id="icon-open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <svg id="icon-close" class="h-6 w-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MOBILE MENU -->
+      <div id="mobile-menu" class="hidden lg:hidden border-t border-brand-surface bg-brand-dark">
+        <nav class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-1" aria-label="Mobile navigation">
+          {navLinks.map((link) => {
+            const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+            return (
+              <a
+                href={link.href}
+                class:list={[
+                  'px-3 py-2.5 text-sm font-semibold rounded-md transition-colors',
+                  isActive
+                    ? 'text-brand-accent bg-brand-surface'
+                    : 'text-gray-200 hover:text-brand-accent hover:bg-brand-surface',
+                ]}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+          <a
+            href="/quotation"
+            class="mt-2 text-center bg-brand-accent hover:bg-orange-600 text-brand-white text-sm font-bold px-4 py-2.5 rounded-md"
+          >
+            Request a Quotation
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-dark text-gray-300 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          <!-- Brand column -->
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-full bg-brand-dark border-2 border-brand-accent flex items-center justify-center">
+                <span class="text-brand-accent font-extrabold text-sm">G&amp;S</span>
+              </div>
+              <div class="leading-tight">
+                <div class="text-brand-white font-extrabold tracking-wide">GEE &amp; SONS</div>
+                <div class="text-brand-accent text-[10px] font-semibold tracking-[0.2em] uppercase">Investment Limited</div>
+              </div>
+            </div>
+            <p class="text-sm leading-relaxed text-gray-400">
+              Building Opportunities. Delivering Solutions.
+            </p>
+            <p class="text-sm leading-relaxed text-gray-400 mt-3">
+              100% Papua New Guinean owned diversified enterprise based in Port Moresby, National Capital District.
+            </p>
+          </div>
+
+          <!-- Contact column -->
+          <div>
+            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Contact</h4>
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li>
+                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Office</span>
+                Gerehu Stage 2, Port Moresby, NCD
+              </li>
+              <li>
+                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Phone / WhatsApp</span>
+                <a href="tel:+67573435622" class="hover:text-brand-accent transition-colors">+675 7343 5622</a>
+              </li>
+              <li>
+                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Email</span>
+                <a href="mailto:geeandsons@gmail.com" class="hover:text-brand-accent transition-colors">geeandsons@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick links -->
+          <div>
+            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Company</h4>
+            <ul class="space-y-2.5 text-sm text-gray-400">
+              <li><a href="/about" class="hover:text-brand-accent transition-colors">About Us</a></li>
+              <li><a href="/businesses" class="hover:text-brand-accent transition-colors">Our Businesses</a></li>
+              <li><a href="/suppliers" class="hover:text-brand-accent transition-colors">Suppliers &amp; Partnerships</a></li>
+              <li><a href="/news" class="hover:text-brand-accent transition-colors">News &amp; Updates</a></li>
+              <li><a href="/careers" class="hover:text-brand-accent transition-colors">Careers</a></li>
+            </ul>
+          </div>
+
+          <!-- Engagement column -->
+          <div>
+            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Get in Touch</h4>
+            <ul class="space-y-2.5 text-sm text-gray-400">
+              <li><a href="/quotation" class="hover:text-brand-accent transition-colors">Request a Quotation</a></li>
+              <li><a href="/contact" class="hover:text-brand-accent transition-colors">General Enquiry</a></li>
+              <li><a href="/suppliers" class="hover:text-brand-accent transition-colors">Become a Supplier</a></li>
+              <li><a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy Notice</a></li>
+            </ul>
+            <a
+              href="https://wa.me/67573435622"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-2 bg-brand-surface hover:bg-brand-accent text-brand-white text-xs font-bold px-4 py-2.5 rounded-md transition-colors"
+            >
+              Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-brand-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
+          <p>&copy; {new Date().getFullYear()} GEE &amp; SONS INVESTMENT LIMITED. All Rights Reserved.</p>
+          <p>Registered in Papua New Guinea.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile menu toggle script -->
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('icon-open');
+      const iconClose = document.getElementById('icon-close');
+
+      btn?.addEventListener('click', () => {
+        const isOpen = !menu?.classList.contains('hidden');
+        menu?.classList.toggle('hidden');
+        iconOpen?.classList.toggle('hidden');
+        iconClose?.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    </script>
+  </body>
+</html>

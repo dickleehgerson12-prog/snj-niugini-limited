@@ -1,0 +1,60 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+
+const businesses = (await getCollection('businesses')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<Layout title="Our Businesses" description="GEE & SONS INVESTMENT LIMITED — exploring our diversified business divisions across logistics, construction, real estate, technology, and more.">
+
+  <!-- PAGE HEADER -->
+  <section class="bg-brand-dark text-brand-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Businesses</span>
+      <h1 class="mt-3 text-4xl sm:text-5xl font-extrabold text-brand-white">Diversified Solutions Across Papua New Guinea</h1>
+      <p class="mt-4 text-lg text-gray-300 max-w-2xl">
+        GEE &amp; SONS INVESTMENT LIMITED is building a portfolio of business divisions to serve the needs of government, corporate, and community clients across PNG. All divisions are currently under development.
+      </p>
+    </div>
+  </section>
+
+  <!-- DIVISIONS GRID -->
+  <section class="bg-brand-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {businesses.map((b) => (
+          <a href={`/businesses/${b.id}`} class="group bg-brand-white rounded-lg p-6 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-brand-accent flex flex-col">
+            <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center mb-4">
+              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d={b.data.icon} />
+              </svg>
+            </div>
+            <h2 class="text-lg font-bold text-brand-dark leading-snug mb-2 group-hover:text-brand-accent transition-colors">{b.data.title}</h2>
+            <p class="text-sm text-brand-text leading-relaxed flex-grow">{b.data.summary}</p>
+            <div class="mt-4 flex items-center justify-between">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">
+                Under Development
+              </span>
+              <span class="text-sm font-semibold text-brand-dark group-hover:text-brand-accent transition-colors">
+                View Details &rarr;
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-dark text-brand-white py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="text-3xl font-extrabold text-brand-white">Have a requirement in one of our divisions?</h2>
+      <p class="mt-4 text-gray-300">Submit a quotation request or register your interest and our team will respond.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <a href="/quotation" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Request a Quotation</a>
+        <a href="/contact" class="border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
