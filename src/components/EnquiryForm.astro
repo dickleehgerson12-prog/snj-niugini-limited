@@ -1,0 +1,256 @@
+---
+export interface Props {
+  endpoint: string;
+  formType: 'contact' | 'quotation' | 'supplier';
+  title?: string;
+}
+
+const { endpoint, formType, title } = Astro.props;
+
+const divisions = [
+  'Logistics',
+  'Real Estate & Property Services',
+  'Construction',
+  'Professional Services',
+  'Wholesale & Retail',
+  'Technology Solutions & Electronic Products',
+  'Automotive Dealership',
+  'Other Products & Services (including Agricultural Products)',
+  'General / Not Sure Yet',
+];
+---
+
+<form
+  action={endpoint}
+  method="POST"
+  enctype="multipart/form-data"
+  class="space-y-5"
+  data-formspree
+>
+  <!-- Hidden field to identify which form type was submitted -->
+  <input type="hidden" name="_form_type" value={formType} />
+  <input type="hidden" name="_subject" value={`Website ${formType} enquiry — GEE & SONS`} />
+
+  <!-- Honeypot field for spam protection (bots fill this, humans don't) -->
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this field empty: <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <div>
+      <label for={`${formType}-name`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Full Name <span class="text-brand-accent">*</span>
+      </label>
+      <input
+        type="text"
+        id={`${formType}-name`}
+        name="name"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm"
+        placeholder="Your full name"
+      />
+    </div>
+
+    <div>
+      <label for={`${formType}-org`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Organisation / Business Name
+      </label>
+      <input
+        type="text"
+        id={`${formType}-org`}
+        name="organisation"
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm"
+        placeholder="Where applicable"
+      />
+    </div>
+
+    <div>
+      <label for={`${formType}-email`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Email Address <span class="text-brand-accent">*</span>
+      </label>
+      <input
+        type="email"
+        id={`${formType}-email`}
+        name="email"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm"
+        placeholder="you@example.com"
+      />
+    </div>
+
+    <div>
+      <label for={`${formType}-phone`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Contact Number <span class="text-brand-accent">*</span>
+      </label>
+      <input
+        type="tel"
+        id={`${formType}-phone`}
+        name="phone"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm"
+        placeholder="+675 XXXX XXXX"
+      />
+    </div>
+  </div>
+
+  {(formType === 'quotation' || formType === 'supplier') && (
+    <div>
+      <label for={`${formType}-division`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Preferred Business Division <span class="text-brand-accent">*</span>
+      </label>
+      <select
+        id={`${formType}-division`}
+        name="division"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm bg-white"
+      >
+        <option value="">Select a division…</option>
+        {divisions.map((d) => (
+          <option value={d}>{d}</option>
+        ))}
+      </select>
+    </div>
+  )}
+
+  {formType === 'quotation' && (
+    <div>
+      <label for="quotation-product" class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Product or Service Required <span class="text-brand-accent">*</span>
+      </label>
+      <input
+        type="text"
+        id="quotation-product"
+        name="product_service"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm"
+        placeholder="E.g., Freight coordination for 10 pallets, Office furniture supply"
+      />
+    </div>
+  )}
+
+  {formType === 'supplier' && (
+    <div>
+      <label for="supplier-type" class="block text-sm font-semibold text-brand-dark mb-1.5">
+        Enquiry Type <span class="text-brand-accent">*</span>
+      </label>
+      <select
+        id="supplier-type"
+        name="enquiry_type"
+        required
+        class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm bg-white"
+      >
+        <option value="">Select enquiry type…</option>
+        <option value="Supplier Registration">Supplier Registration</option>
+        <option value="Business Partnership">Business Partnership</option>
+        <option value="Contractor Enquiry">Contractor Enquiry</option>
+        <option value="Strategic Alliance">Strategic Alliance</option>
+        <option value="Distribution / Agency Opportunity">Distribution / Agency Opportunity</option>
+      </select>
+    </div>
+  )}
+
+  <div>
+    <label for={`${formType}-message`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+      {formType === 'quotation' ? 'Description of Requirement' : 'Your Message'} <span class="text-brand-accent">*</span>
+    </label>
+    <textarea
+      id={`${formType}-message`}
+      name="message"
+      required
+      rows="6"
+      class="w-full px-4 py-2.5 rounded-md border border-gray-300 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20 outline-none transition-all text-sm resize-y"
+      placeholder={formType === 'quotation'
+        ? 'Please describe your requirement in detail — quantities, timelines, delivery location, any specifications.'
+        : 'Please provide details of your enquiry.'}
+    ></textarea>
+  </div>
+
+  <div>
+    <label for={`${formType}-attachment`} class="block text-sm font-semibold text-brand-dark mb-1.5">
+      Supporting Attachment <span class="text-gray-400 font-normal">(optional — PDF, DOC, XLS, JPG, PNG)</span>
+    </label>
+    <input
+      type="file"
+      id={`${formType}-attachment`}
+      name="attachment"
+      accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+      class="w-full text-sm text-brand-text file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-brand-accent/10 file:text-brand-accent hover:file:bg-brand-accent/20 cursor-pointer"
+    />
+    <p class="mt-1.5 text-xs text-gray-500">Maximum file size: 10 MB. Malicious files will be rejected.</p>
+  </div>
+
+  <!-- Privacy consent -->
+  <div class="flex items-start gap-2.5">
+    <input
+      type="checkbox"
+      id={`${formType}-consent`}
+      name="consent"
+      required
+      class="mt-1 h-4 w-4 rounded border-gray-300 text-brand-accent focus:ring-brand-accent"
+    />
+    <label for={`${formType}-consent`} class="text-xs text-brand-text leading-relaxed">
+      I consent to GEE &amp; SONS INVESTMENT LIMITED storing and using the information I have provided to respond to my enquiry, in accordance with the
+      <a href="/privacy" class="text-brand-accent hover:underline font-semibold">Privacy Notice</a>.
+    </label>
+  </div>
+
+  <!-- Submit -->
+  <div>
+    <button
+      type="submit"
+      class="w-full sm:w-auto bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-8 py-3 rounded-md transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+      data-submit-btn
+    >
+      {formType === 'quotation' ? 'Submit Quotation Request' : formType === 'supplier' ? 'Submit Enquiry' : 'Send Message'}
+    </button>
+  </div>
+
+  <!-- Status messages -->
+  <div data-status class="hidden rounded-md p-4 text-sm"></div>
+</form>
+
+<script>
+  // Progressive enhancement: handle Formspree submissions via fetch for inline feedback
+  document.querySelectorAll('form[data-formspree]').forEach((form) => {
+    const statusEl = form.querySelector('[data-status]');
+    const submitBtn = form.querySelector('[data-submit-btn]') as HTMLButtonElement | null;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!statusEl || !submitBtn) return;
+
+      submitBtn.disabled = true;
+      const originalText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending…';
+      statusEl.classList.add('hidden');
+
+      try {
+        const formData = new FormData(form as HTMLFormElement);
+        const response = await fetch((form as HTMLFormElement).action, {
+          method: 'POST',
+          body: formData,
+          headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+          statusEl.textContent = '✓ Thank you — your enquiry has been received. Our team will respond within 1–2 business days.';
+          statusEl.className = 'rounded-md p-4 text-sm bg-green-50 text-green-800 border border-green-200';
+          statusEl.classList.remove('hidden');
+          (form as HTMLFormElement).reset();
+        } else {
+          const data = await response.json().catch(() => ({}));
+          statusEl.textContent = `✗ ${data.error || 'Something went wrong. Please try again or email us directly at geeandsons@gmail.com.'}`;
+          statusEl.className = 'rounded-md p-4 text-sm bg-red-50 text-red-800 border border-red-200';
+          statusEl.classList.remove('hidden');
+        }
+      } catch (err) {
+        statusEl.textContent = '✗ Network error. Please check your connection and try again, or email geeandsons@gmail.com directly.';
+        statusEl.className = 'rounded-md p-4 text-sm bg-red-50 text-red-800 border border-red-200';
+        statusEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  });
+</script>
