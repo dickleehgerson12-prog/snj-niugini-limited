@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import DivisionCard from '../components/DivisionCard.astro';
+import WhyChooseCard from '../components/WhyChooseCard.astro';
 import { getCollection } from 'astro:content';
 
+// 1. Business Divisions from Content Collection
 const divisions = (await getCollection('businesses'))
   .sort((a, b) => a.data.order - b.data.order)
   .map((b) => ({
@@ -9,269 +12,756 @@ const divisions = (await getCollection('businesses'))
     desc: b.data.summary,
     icon: b.data.icon,
     slug: b.id,
+    image: b.data.image,
+    status: b.data.status,
   }));
 
-const values = [
-  { title: 'Integrity & Honesty', desc: 'We conduct business transparently and ethically.' },
-  { title: 'Excellence & Quality', desc: 'We pursue high standards in every service we deliver.' },
-  { title: 'Customer Focus', desc: 'We place clients at the centre of our decisions.' },
-  { title: 'Accountability', desc: 'We take responsibility for our commitments and outcomes.' },
-  { title: 'Innovation', desc: 'We embrace continuous improvement and new ideas.' },
-  { title: 'Teamwork & Respect', desc: 'We work together with respect for all stakeholders.' },
-  { title: 'National Pride', desc: 'We contribute to Papua New Guinea\'s economic development.' },
-  { title: 'Sustainability', desc: 'We create long-term value for our community and partners.' },
+// 2. Latest News (up to 3) from Content Collection
+const latestNews = (await getCollection('news'))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const fmtDate = (d: Date) =>
+  d.toLocaleDateString('en-AU', { year: 'numeric', month: 'short', day: 'numeric' });
+
+// 3. Hero Slides Data (4 slides with unique watermarks)
+const heroSlides = [
+  {
+    eyebrow: '100% Papua New Guinean Owned',
+    titleLine1: 'Building Opportunities.',
+    titleLine2: 'Delivering Solutions.',
+    desc: 'GEE & SONS INVESTMENT LIMITED is a registered PNG company based in Port Moresby, developing a diversified portfolio across multiple sectors.',
+    watermark: 'SOLUTIONS',
+    image: '/images/hero-1.jpg',
+  },
+  {
+    eyebrow: 'Diversified Enterprise · Port Moresby',
+    titleLine1: 'Integrated Logistics',
+    titleLine2: '& Supply Chain Vision.',
+    desc: 'Developing coordinated freight, transport, warehousing, and procurement capabilities to support PNG businesses and government agencies.',
+    watermark: 'LOGISTICS',
+    image: '/images/hero-2.jpg',
+  },
+  {
+    eyebrow: 'National Infrastructure & Property',
+    titleLine1: 'Building PNG’s Future',
+    titleLine2: 'Through Enterprise.',
+    desc: 'Planned capabilities across construction, civil works, real estate, property management, and automotive fleet solutions.',
+    watermark: 'CONSTRUCTION',
+    image: '/images/hero-3.jpeg',
+  },
+  {
+    eyebrow: 'Technology & Professional Services',
+    titleLine1: 'Modern Solutions',
+    titleLine2: 'For a Growing Nation.',
+    desc: 'Advancing PNG organisations through planned IT, electronic supplies, business consultancy, and professional support services.',
+    watermark: 'TECHNOLOGY',
+    image: '/images/hero-4.jpg',
+  },
+];
+
+// 4. FAQ Items
+const faqs = [
+  {
+    q: 'What divisions is GEE & SONS currently developing?',
+    a: 'GEE & SONS INVESTMENT LIMITED is developing eight business divisions: Logistics, Real Estate & Property Services, Construction, Professional Services, Wholesale & Retail, Technology Solutions & Electronic Products, Automotive Dealership, and Other Products & Services (including Agricultural Products). All divisions are currently under development.',
+  },
+  {
+    q: 'How do I request a quotation?',
+    a: 'You can submit a quotation request directly through our Request a Quotation page, specifying your preferred division, product or service required, and supporting details. Our team will respond within 1–2 business days.',
+  },
+  {
+    q: 'How can I register as a supplier or business partner?',
+    a: 'Visit our Suppliers & Partnerships page and complete the enquiry form. You can register your interest for supplier arrangements, contractor opportunities, distribution/agency, or strategic alliances.',
+  },
+  {
+    q: 'Is GEE & SONS legally registered to operate in PNG?',
+    a: 'Yes. GEE & SONS INVESTMENT LIMITED is a registered Papua New Guinean limited liability company, supported by an IPA registration certificate and a Tax Identification Number (TIN) certificate, and is 100% nationally owned.',
+  },
+  {
+    q: 'How do I contact the company directly?',
+    a: 'You can reach us by phone or WhatsApp at +675 7343 5622, by email at geeandsons@gmail.com, or visit our office at Gerehu Stage 2, Port Moresby, NCD.',
+  },
+];
+
+// 5. Why Choose Us / Capabilities Grid
+const whyChooseUs = [
+  {
+    title: 'Nationally Owned',
+    desc: '100% Papua New Guinean owned and rooted in Port Moresby, committed to national economic growth.',
+    icon: 'M3 21v-4m14 4h6m5 5a3 3 0 10-6 0zm-15 0a3 3 0 10-6 0zm1-12a3 3 0 106 0 3 3 0 00-6 0zm11 5a3 3 0 11-6 0 3 3 0 016 0z',
+    image: '/images/why-1.jpeg',
+    tag: '100% PNG',
+  },
+  {
+    title: 'IPA & TIN Compliant',
+    desc: 'Formally registered with the Investment Promotion Authority and holding a valid Tax Identification Number.',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+    image: '/images/why-2.jpeg',
+    tag: 'Verified',
+  },
+  {
+    title: 'Multi-Sector Portfolio',
+    desc: '8 divisions across logistics, construction, property, technology, retail, automotive & more.',
+    icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+    image: '/images/why-3.jpeg',
+    tag: '8 Sectors',
+  },
+  {
+    title: 'Structured Governance',
+    desc: 'Clear shareholder oversight, formal accountability, and transparent management practices.',
+    icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
+    image: '/images/why-4.jpeg',
+    tag: 'Governance',
+  },
+  {
+    title: 'Customer Focused',
+    desc: 'Responsive communication, transparent quotation processes, and tailored client solutions.',
+    icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
+    image: '/images/why-5.jpg',
+    tag: 'Client First',
+  },
+  {
+    title: '2040 Growth Vision',
+    desc: 'Targeting PNG’s leading diversified solutions provider by 2040 through phased expansion.',
+    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+    image: '/images/why-6.jpeg',
+    tag: 'Vision 2040',
+  },
+];
+
+// 6. Video / Journey Overlay Card (Parcel Information style)
+const journeyStats = [
+  { label: 'Ownership', value: '100% PNG' },
+  { label: 'Divisions', value: '8 Sectors' },
+  { label: 'Vision Target', value: '2040' },
+  { label: 'Headquarters', value: 'Port Moresby' },
 ];
 ---
 
-<Layout title="Home" description="GEE & SONS INVESTMENT LIMITED — a 100% Papua New Guinean owned diversified enterprise in Port Moresby, delivering reliable solutions across logistics, construction, real estate, technology, and more.">
+<Layout title="Home" description="GEE & SONS INVESTMENT LIMITED — a 100% Papua New Guinean owned diversified enterprise in Port Moresby, developing solutions across logistics, construction, real estate, technology, and more.">
 
-  <!-- HERO -->
-  <section class="relative bg-brand-dark text-brand-white overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-brand-dark via-brand-dark to-brand-surface opacity-95"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
-      <div class="max-w-3xl">
-        <span class="inline-block bg-brand-accent/15 text-brand-accent text-xs font-bold uppercase tracking-[0.2em] px-3 py-1.5 rounded-full mb-6">
-          100% Papua New Guinean Owned
-        </span>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-brand-white">
-          Building Opportunities.<br />
-          <span class="text-brand-accent">Delivering Solutions.</span>
-        </h1>
-        <p class="mt-6 text-lg sm:text-xl text-gray-300 leading-relaxed max-w-2xl">
-          GEE &amp; SONS INVESTMENT LIMITED is a registered Papua New Guinean company based in Port Moresby, developing a diversified portfolio of businesses to serve government, corporate, and community clients across the nation.
-        </p>
-        <div class="mt-10 flex flex-wrap gap-4">
-          <a href="/quotation" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3.5 rounded-md transition-colors">
-            Request a Quotation
-          </a>
-          <a href="/businesses" class="bg-transparent border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3.5 rounded-md transition-colors">
-            Explore Our Businesses
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- ==========================================
+       1. HERO SLIDESHOW (4 slides, watermarks, clearer image)
+       ========================================== -->
+  <section id="hero-slider" class="relative min-h-[82vh] flex items-center bg-brand-dark text-brand-white overflow-hidden">
 
-  <!-- CORPORATE INTRO STRIP -->
-  <section class="bg-brand-white py-16 border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center md:text-left">
-          <div class="text-brand-accent text-3xl font-extrabold">PNG</div>
-          <p class="mt-2 text-sm text-brand-text font-medium">Nationally owned and registered</p>
-        </div>
-        <div class="text-center md:text-left">
-          <div class="text-brand-accent text-3xl font-extrabold">8</div>
-          <p class="mt-2 text-sm text-brand-text font-medium">Business divisions under development</p>
-        </div>
-        <div class="text-center md:text-left">
-          <div class="text-brand-accent text-3xl font-extrabold">2040</div>
-          <p class="mt-2 text-sm text-brand-text font-medium">Target to become PNG's leading diversified solutions provider</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BUSINESS DIVISIONS -->
-  <section class="bg-brand-light py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Businesses</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark">Diversified Solutions for PNG</h2>
-        <p class="mt-4 text-brand-text">
-          GEE &amp; SONS is developing a multi-sector portfolio designed to meet the needs of businesses, government agencies, and communities across Papua New Guinea.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {divisions.map((div) => (
-          <div class="group bg-brand-white rounded-lg p-6 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-brand-accent flex flex-col">
-            <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center mb-4">
-              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d={div.icon} />
-              </svg>
-            </div>
-            <h3 class="text-base font-bold text-brand-dark leading-snug mb-2">{div.title}</h3>
-            <p class="text-sm text-brand-text leading-relaxed flex-grow">{div.desc}</p>
-            <div class="mt-4">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">
-                Under Development
-              </span>
-            </div>
-            <a href={`/businesses/${div.slug}`} class="mt-4 inline-flex items-center text-sm font-semibold text-brand-dark hover:text-brand-accent transition-colors">
-              Learn More
-              <svg class="ml-1.5 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </a>
+    <!-- Slides -->
+    <div class="hero-slides relative w-full min-h-[82vh] flex items-center">
+      {heroSlides.map((slide, idx) => (
+        <div
+          class:list={[
+            'hero-slide absolute inset-0 transition-opacity duration-1000 flex items-center',
+            idx === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none',
+          ]}
+          data-slide={idx}
+        >
+          <!-- Background Image + Clearer Gradient -->
+          <div class="absolute inset-0">
+            <img
+              src={slide.image}
+              alt={slide.eyebrow}
+              class="w-full h-full object-cover object-center"
+            />
+            <!-- Lighter gradient: dark on left for text legibility, clearer on right to see the image -->
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-brand-dark/20"></div>
           </div>
-        ))}
-      </div>
 
-      <div class="mt-12 text-center">
-        <a href="/businesses" class="inline-flex items-center text-brand-accent font-bold hover:text-orange-600 transition-colors">
-          View All Business Divisions
-          <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </div>
+          <!-- Giant Watermark Text (like LOGISTICS in template) -->
+          <div class="absolute inset-0 flex items-center pointer-events-none select-none overflow-hidden">
+            <span class="text-[17vw] font-extrabold tracking-tighter text-white/[0.08] whitespace-nowrap -ml-6 uppercase">
+              {slide.watermark}
+            </span>
+          </div>
+
+          <!-- Content -->
+          <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-28 w-full">
+            <div class="max-w-2xl">
+              <span class="inline-block text-brand-accent text-xs font-extrabold uppercase tracking-[0.25em] mb-4">
+                {slide.eyebrow}
+              </span>
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-brand-white">
+                {slide.titleLine1}<br />
+                <span class="text-brand-accent">{slide.titleLine2}</span>
+              </h1>
+              <p class="mt-5 text-base sm:text-lg text-gray-100 leading-relaxed max-w-xl drop-shadow">
+                {slide.desc}
+              </p>
+
+              <div class="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="/quotation"
+                  class="inline-flex items-center gap-2 bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-brand-accent/30"
+                >
+                  Request a Quotation
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </a>
+                <a
+                  href="/businesses"
+                  class="inline-flex items-center gap-2 bg-white/10 border border-white/30 hover:border-brand-accent hover:text-brand-accent backdrop-blur-sm text-brand-white font-bold px-7 py-3.5 rounded-full transition-all"
+                >
+                  Explore Our Businesses
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom-right Slider Controls -->
+    <div class="absolute bottom-8 right-6 sm:right-10 z-20 flex items-center gap-3">
+      <button
+        type="button"
+        id="hero-prev"
+        aria-label="Previous slide"
+        class="w-11 h-11 rounded-full bg-brand-dark/80 hover:bg-brand-accent border border-white/25 text-white flex items-center justify-center transition-colors"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="hero-next"
+        aria-label="Next slide"
+        class="w-11 h-11 rounded-full bg-brand-accent hover:bg-orange-600 text-white flex items-center justify-center shadow-lg shadow-brand-accent/40 transition-colors"
+      >
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Slide Dots -->
+    <div class="absolute bottom-8 left-6 sm:left-10 z-20 flex items-center gap-2">
+      {heroSlides.map((_, idx) => (
+        <button
+          type="button"
+          class:list={[
+            'hero-dot h-2 rounded-full transition-all',
+            idx === 0 ? 'w-8 bg-brand-accent' : 'w-2 bg-white/40 hover:bg-white/70',
+          ]}
+          data-dot={idx}
+          aria-label={`Go to slide ${idx + 1}`}
+        ></button>
+      ))}
     </div>
   </section>
 
-  <!-- WHY CHOOSE US -->
+  <!-- ==========================================
+       2. WHY CHOOSE US (Upgraded Card Grid)
+       ========================================== -->
   <section class="bg-brand-white py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Why Choose GEE &amp; SONS</span>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+        <!-- Left Column: Heading, Intro, Checklist & CTA -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28">
+          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">Why Choose Us</span>
           <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
-            A trusted PNG partner for long-term growth.
+            A trustworthy PNG partner for long-term growth.
           </h2>
           <p class="mt-4 text-brand-text leading-relaxed">
-            We are building a company defined by integrity, reliability, and a genuine commitment to Papua New Guinea's economic development. Our clients and partners can expect transparent communication, professional standards, and consistent delivery.
+            GEE &amp; SONS INVESTMENT LIMITED is building a diversified enterprise grounded in integrity, reliability, and national ownership. We are developing our divisions to meet the needs of government, corporate, and community clients across PNG.
           </p>
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0">
-                <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {['100% PNG Owned', 'IPA & TIN Registered', '8 Developing Divisions', 'Port Moresby Based'].map((item) => (
+              <div class="flex items-center gap-2.5 text-sm font-semibold text-brand-dark">
+                <span class="w-5 h-5 rounded-full bg-brand-accent/15 text-brand-accent flex items-center justify-center text-xs font-bold">✓</span>
+                {item}
               </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-dark">Fully Compliant</h3>
-                <p class="text-xs text-brand-text mt-1">Registered with IPA and TIN, operating to PNG standards.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0">
-                <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-dark">Local Expertise</h3>
-                <p class="text-xs text-brand-text mt-1">Rooted in Port Moresby with national growth ambitions.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0">
-                <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-dark">Integrity First</h3>
-                <p class="text-xs text-brand-text mt-1">Ethical dealing and accountability in every engagement.</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-3">
-              <div class="w-9 h-9 rounded-lg bg-brand-accent/10 flex items-center justify-center shrink-0">
-                <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-sm font-bold text-brand-dark">Scalable Vision</h3>
-                <p class="text-xs text-brand-text mt-1">Structured for expansion into provincial and regional markets.</p>
-              </div>
-            </div>
+            ))}
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <a
+              href="/about"
+              class="inline-flex items-center gap-2 bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-brand-accent/25"
+            >
+              About More
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+              </svg>
+            </a>
+            <a
+              href="/quotation"
+              class="inline-flex items-center gap-2 border-2 border-brand-dark/15 hover:border-brand-accent hover:text-brand-accent text-brand-dark font-bold px-7 py-3.5 rounded-full transition-all"
+            >
+              Request a Quote
+            </a>
           </div>
         </div>
 
-        <!-- Mission & Vision cards -->
-        <div class="space-y-6">
-          <div class="bg-brand-dark text-brand-white rounded-xl p-8">
-            <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Mission</span>
-            <p class="mt-4 text-lg leading-relaxed text-gray-200">
-              "To deliver integrated, reliable and client-focused solutions across diverse industries, empowering businesses and communities through quality services, operational excellence, integrity and sustainable value creation."
-            </p>
-          </div>
-          <div class="bg-brand-surface text-brand-white rounded-xl p-8 border-l-4 border-brand-accent">
-            <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Vision</span>
-            <p class="mt-4 text-lg leading-relaxed text-gray-200">
-              "To become PNG's leading diversified business solutions provider by 2040, setting the benchmark for excellence, innovation and reliability while driving sustainable economic growth and development nationwide."
-            </p>
-          </div>
+        <!-- Right Column: 6 Restructured Cards (2 columns) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {whyChooseUs.map((item) => (
+            <WhyChooseCard
+              title={item.title}
+              desc={item.desc}
+              icon={item.icon}
+              image={item.image}
+              tag={item.tag}
+            />
+          ))}
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- CORE VALUES -->
-  <section class="bg-brand-light py-20">
+  <!-- ==========================================
+       3. OUR BUSINESSES CAROUSEL (With Side Prev/Next Buttons)
+       ========================================== -->
+  <section class="bg-brand-light py-20 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Core Values</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark">What We Stand For</h2>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Businesses</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark">Diversified Solutions for PNG</h2>
+          <p class="mt-2 text-sm sm:text-base text-brand-text max-w-xl">
+            Slide through our eight business divisions currently under development. Each division is structured to serve government, corporate, and community needs.
+          </p>
+        </div>
+        <a href="/businesses" class="text-sm font-bold text-brand-accent hover:underline shrink-0">
+          View All Divisions &rarr;
+        </a>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {values.map((v, i) => (
-          <div class="bg-brand-white rounded-lg p-5 shadow-sm">
-            <div class="text-brand-accent font-extrabold text-sm">0{i + 1}</div>
-            <h3 class="mt-2 text-sm font-bold text-brand-dark">{v.title}</h3>
-            <p class="mt-1.5 text-xs text-brand-text leading-relaxed">{v.desc}</p>
-          </div>
-        ))}
+
+      <!-- Carousel Wrapper with Side Buttons -->
+      <div class="relative flex items-center">
+        <!-- Left Button -->
+        <button
+          type="button"
+          id="divisions-prev"
+          aria-label="Scroll divisions left"
+          class="absolute -left-3 sm:-left-5 z-20 w-11 h-11 rounded-full bg-brand-dark hover:bg-brand-accent text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Scrollable Track -->
+        <div
+          id="divisions-track"
+          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 w-full"
+          style="scrollbar-width: none; -ms-overflow-style: none;"
+        >
+          {divisions.map((div) => (
+            <DivisionCard
+              title={div.title}
+              summary={div.desc}
+              icon={div.icon}
+              slug={div.slug}
+              image={div.image}
+              status={div.status}
+            />
+          ))}
+        </div>
+
+        <!-- Right Button -->
+        <button
+          type="button"
+          id="divisions-next"
+          aria-label="Scroll divisions right"
+          class="absolute -right-3 sm:-right-5 z-20 w-11 h-11 rounded-full bg-brand-accent hover:bg-orange-600 text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
+        >
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- ENGAGEMENT CTA -->
-  <section class="bg-brand-dark text-brand-white py-20">
+  <!-- ==========================================
+       4. OUR JOURNEY SO FAR (Template Page 2 Banner)
+       ========================================== -->
+  <section class="bg-brand-dark text-brand-white py-16">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
         <div>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-white leading-tight">
-            Partner with GEE &amp; SONS.
+          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Our Journey So Far</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-white leading-tight">
+            Smarter enterprise and diversified solutions for modern Papua New Guinea.
           </h2>
-          <p class="mt-4 text-gray-300 text-lg">
-            Whether you are seeking a quotation, exploring a supply relationship, or considering a strategic partnership, our team is ready to discuss your requirements.
+          <p class="mt-4 text-gray-300 leading-relaxed">
+            From our base in Gerehu Stage 2, Port Moresby, we are laying the structural and digital foundations for a diversified group across eight commercial sectors.
           </p>
-          <div class="mt-8 flex flex-wrap gap-4">
-            <a href="/quotation" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3 rounded-md transition-colors">
-              Request a Quotation
-            </a>
-            <a href="/suppliers" class="border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3 rounded-md transition-colors">
-              Become a Supplier
-            </a>
+
+          <!-- Journey Stat Row -->
+          <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {journeyStats.map((st) => (
+              <div class="bg-brand-surface rounded-lg p-4 border-t-2 border-brand-accent">
+                <div class="text-xl font-extrabold text-brand-white">{st.value}</div>
+                <div class="text-[11px] uppercase tracking-wider text-gray-400 mt-1">{st.label}</div>
+              </div>
+            ))}
           </div>
         </div>
-        <div class="bg-brand-surface rounded-xl p-8">
-          <h3 class="text-brand-white font-bold text-lg mb-4">Direct Contact</h3>
-          <ul class="space-y-4 text-sm">
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+
+        <!-- Visual Banner -->
+        <div class="relative rounded-2xl overflow-hidden shadow-2xl h-64 sm:h-80">
+          <img
+            src="/images/journey-banner.jpeg"
+            alt="GEE & SONS journey in Port Moresby"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-brand-dark/40"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <a
+              href="/about"
+              class="w-16 h-16 rounded-full bg-brand-white text-brand-accent flex items-center justify-center shadow-2xl hover:scale-105 transition-transform"
+              aria-label="Learn about GEE & SONS"
+            >
+              <svg class="h-7 w-7 ml-1" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
               </svg>
-              <div>
-                <div class="text-gray-400 text-xs uppercase tracking-wide">Office</div>
-                <div class="text-gray-200">Gerehu Stage 2, Port Moresby, NCD</div>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-              </svg>
-              <div>
-                <div class="text-gray-400 text-xs uppercase tracking-wide">Phone / WhatsApp</div>
-                <a href="tel:+67573435622" class="text-gray-200 hover:text-brand-accent transition-colors">+675 7343 5622</a>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-              </svg>
-              <div>
-                <div class="text-gray-400 text-xs uppercase tracking-wide">Email</div>
-                <a href="mailto:geeandsons@gmail.com" class="text-gray-200 hover:text-brand-accent transition-colors">geeandsons@gmail.com</a>
-              </div>
-            </li>
-          </ul>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- ==========================================
+       5. CAPABILITY FEATURE WITH FLOATING CARD (Template Page 3)
+       ========================================== -->
+  <section class="bg-brand-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left: Capability list -->
+        <div class="lg:col-span-5">
+          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Capability Focus</span>
+          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
+            Structured for reliable service delivery.
+          </h2>
+          <p class="mt-4 text-brand-text leading-relaxed">
+            As our divisions progress from development toward operational readiness, GEE &amp; SONS is embedding the processes, governance, and client-engagement standards required to serve PNG organisations reliably.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            {[
+              { title: 'Quotation & Requirement Review', desc: 'Structured intake across divisions with 1–2 business day response.' },
+              { title: 'Supplier & Partner Coordination', desc: 'Open registration for suppliers, contractors, and strategic partners.' },
+              { title: 'National Growth Roadmap', desc: 'Phased expansion from Port Moresby into provincial and regional markets.' },
+            ].map((f) => (
+              <div class="flex items-start gap-4 bg-brand-light rounded-xl p-4 border-l-4 border-brand-accent">
+                <span class="w-8 h-8 rounded-full bg-brand-accent text-white font-bold text-sm flex items-center justify-center shrink-0">↗</span>
+                <div>
+                  <h3 class="text-sm font-bold text-brand-dark">{f.title}</h3>
+                  <p class="text-xs text-brand-text mt-1">{f.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Image with Floating White Card (like Parcel Information) -->
+        <div class="lg:col-span-7 relative">
+          <div class="rounded-2xl overflow-hidden shadow-xl h-[420px] sm:h-[460px] relative">
+            <img
+              src="/images/capability-feature.jpeg"
+              alt="Multi-sector capability — GEE & SONS"
+              class="w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- Floating White Card (bottom-left over image) -->
+          <div class="sm:absolute sm:bottom-6 sm:left-6 right-4 left-4 sm:right-auto sm:w-80 bg-brand-white rounded-2xl p-6 shadow-2xl border border-gray-100 mt-[-40px] sm:mt-0 relative z-10">
+            <div class="w-10 h-10 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-3">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-brand-dark">Enquiry Information</h3>
+            <p class="mt-1.5 text-xs text-brand-text leading-relaxed">
+              Submit a quotation or division enquiry and our team will respond with the relevant details and next steps.
+            </p>
+            <a href="/quotation" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-accent hover:underline">
+              Submit a Quote Request &rarr;
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. FAQ & APPOINTMENT / QUICK ENQUIRY (Template Page 3)
+       ========================================== -->
+  <section class="bg-brand-light py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- Left: FAQ Accordion -->
+        <div class="lg:col-span-7">
+          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">FAQ</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark mb-6">
+            Frequently Asked Questions
+          </h2>
+
+          <div class="space-y-3">
+            {faqs.map((faq, idx) => (
+              <details
+                class="group bg-brand-white rounded-xl border border-gray-200 p-5 open:border-brand-accent transition-colors"
+                open={idx === 0}
+              >
+                <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-brand-dark text-sm sm:text-base">
+                  <span>{faq.q}</span>
+                  <span class="text-brand-accent text-xl font-light group-open:rotate-45 transition-transform">+</span>
+                </summary>
+                <p class="mt-3 text-sm text-brand-text leading-relaxed">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right: Make An Appointment / Quick Enquiry Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-brand-dark text-brand-white rounded-2xl p-8 shadow-xl">
+            <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Quick Enquiry</span>
+            <h2 class="mt-2 text-2xl font-extrabold text-brand-white">Make An Appointment</h2>
+            <p class="mt-2 text-sm text-gray-300">
+              Need to discuss a requirement? Send a quick message and our team will follow up.
+            </p>
+
+            <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="mt-6 space-y-4">
+              <input type="hidden" name="_form_type" value="appointment" />
+              <input type="hidden" name="_subject" value="Quick Appointment Enquiry — GEE & SONS" />
+              <div class="hidden"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name *</label>
+                <input type="text" name="name" required placeholder="Your full name" class="w-full px-4 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Email *</label>
+                <input type="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Phone / WhatsApp *</label>
+                <input type="tel" name="phone" required placeholder="+675 XXXX XXXX" class="w-full px-4 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Select Division *</label>
+                <select name="division" required class="w-full px-4 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none">
+                  <option value="">Select Division…</option>
+                  <option value="Logistics">Logistics</option>
+                  <option value="Real Estate & Property Services">Real Estate &amp; Property Services</option>
+                  <option value="Construction">Construction</option>
+                  <option value="Professional Services">Professional Services</option>
+                  <option value="Wholesale & Retail">Wholesale &amp; Retail</option>
+                  <option value="Technology Solutions & Electronic Products">Technology Solutions &amp; Electronics</option>
+                  <option value="Automotive Dealership">Automotive Dealership</option>
+                  <option value="Other Products & Services">Other Products &amp; Services</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                </select>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full bg-brand-accent hover:bg-orange-600 text-brand-white font-bold py-3 rounded-full transition-colors inline-flex items-center justify-center gap-2"
+              >
+                Book An Appointment
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17L17 7M17 7H7M17 7v10" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. BLOG & NEWS (Template Page 3 bottom)
+       ========================================== -->
+  <section class="bg-brand-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-end mb-10">
+        <div>
+          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Blog &amp; News</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-brand-dark">Insights from Our Journal</h2>
+        </div>
+        <a href="/news" class="hidden sm:inline-flex items-center gap-2 text-sm font-bold text-brand-dark hover:text-brand-accent transition-colors">
+          View All Posts
+          <span class="w-7 h-7 rounded-full bg-brand-accent text-white flex items-center justify-center">↗</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        {(latestNews.length > 0 ? latestNews : [1, 2, 3]).map((item: any, idx) => (
+          <div class="bg-brand-light rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+            <div class="h-48 bg-brand-dark overflow-hidden">
+              {item?.data ? (
+                <a href={`/news/${item.id}`}>
+                  <img
+                    src={`/images/news-${idx + 1}.jpg`}
+                    alt={item.data.title}
+                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                    onerror="this.style.display='none'"
+                  />
+                </a>
+              ) : (
+                <div class="w-full h-full bg-gradient-to-br from-brand-dark to-brand-surface"></div>
+              )}
+            </div>
+            <div class="p-6">
+              <div class="text-xs text-gray-500 mb-2">
+                GEE &amp; SONS · {item?.data ? fmtDate(item.data.date) : 'Announcement'}
+              </div>
+              <h3 class="text-base font-bold text-brand-dark leading-snug">
+                {item?.data ? (
+                  <a href={`/news/${item.id}`} class="hover:text-brand-accent transition-colors">
+                    {item.data.title}
+                  </a>
+                ) : (
+                  'Company Update Coming Soon'
+                )}
+              </h3>
+              <p class="mt-2 text-xs text-brand-text line-clamp-2">
+                {item?.data?.excerpt || 'Stay tuned for official company announcements and updates.'}
+              </p>
+              <a
+                href={item?.data ? `/news/${item.id}` : '/news'}
+                class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-brand-accent hover:underline"
+              >
+                Learn More &rarr;
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. NEWSLETTER CTA STRIP (Template Page 4 top)
+       ========================================== -->
+  <section class="bg-brand-accent py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-brand-white">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Subscribe to Our Updates</h2>
+          <p class="text-sm text-orange-100 mt-1">Receive corporate announcements and updates from GEE &amp; SONS.</p>
+        </div>
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="flex w-full md:w-auto max-w-md bg-white rounded-full p-1.5 shadow-lg">
+          <input type="hidden" name="_form_type" value="newsletter" />
+          <input type="hidden" name="_subject" value="Newsletter Subscription — GEE & SONS" />
+          <input
+            type="email"
+            name="email"
+            required
+            placeholder="Your email address"
+            class="flex-grow px-5 py-2.5 text-sm text-brand-dark bg-transparent outline-none rounded-full"
+          />
+          <button
+            type="submit"
+            class="bg-brand-dark hover:bg-brand-surface text-white text-sm font-bold px-6 py-2.5 rounded-full transition-colors shrink-0"
+          >
+            Subscribe
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       SCRIPTS: Hero Slider + Divisions Carousel
+       ========================================== -->
+  <script>
+    // 1. Hero Slideshow
+    const slides = document.querySelectorAll('.hero-slide') as NodeListOf<HTMLElement>;
+    const dots = document.querySelectorAll('.hero-dot') as NodeListOf<HTMLButtonElement>;
+    const prevBtn = document.getElementById('hero-prev');
+    const nextBtn = document.getElementById('hero-next');
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
+    function goToSlide(index: number) {
+      if (slides.length === 0) return;
+      slides.forEach((s, i) => {
+        if (i === index) {
+          s.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+          s.classList.add('opacity-100', 'z-10');
+        } else {
+          s.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+          s.classList.remove('opacity-100', 'z-10');
+        }
+      });
+      dots.forEach((d, i) => {
+        if (i === index) {
+          d.className = 'hero-dot h-2 rounded-full transition-all w-8 bg-brand-accent';
+        } else {
+          d.className = 'hero-dot h-2 rounded-full transition-all w-2 bg-white/40 hover:bg-white/70';
+        }
+      });
+      current = index;
+    }
+
+    function nextSlide() {
+      goToSlide((current + 1) % slides.length);
+    }
+    function prevSlide() {
+      goToSlide((current - 1 + slides.length) % slides.length);
+    }
+
+    function startAuto() {
+      stopAuto();
+      timer = setInterval(nextSlide, 6500);
+    }
+    function stopAuto() {
+      if (timer) clearInterval(timer);
+    }
+
+    nextBtn?.addEventListener('click', () => { nextSlide(); startAuto(); });
+    prevBtn?.addEventListener('click', () => { prevSlide(); startAuto(); });
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startAuto(); }));
+
+    if (slides.length > 1) startAuto();
+
+    // 2. Divisions Horizontal Carousel
+    const track = document.getElementById('divisions-track');
+    const divPrev = document.getElementById('divisions-prev');
+    const divNext = document.getElementById('divisions-next');
+
+    const scrollAmount = 372; // card width (350) + gap (24) approx
+
+    divPrev?.addEventListener('click', () => {
+      track?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    });
+    divNext?.addEventListener('click', () => {
+      track?.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    });
+  </script>
+
+  <style>
+    /* Hide scrollbar for divisions track */
+    #divisions-track::-webkit-scrollbar {
+      display: none;
+    }
+    /* Hide when filter/slider not needed */
+    .hero-slide {
+      transition: opacity 1s ease-in-out;
+    }
+  </style>
 
 </Layout>

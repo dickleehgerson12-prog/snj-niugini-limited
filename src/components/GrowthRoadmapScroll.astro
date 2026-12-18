@@ -1,0 +1,273 @@
+---
+const phases = [
+  {
+    num: '01',
+    title: 'Corporate Digital Foundation',
+    short: 'Establish the official corporate website, company profile, business divisions, enquiry and quotation generation, supplier engagement, corporate email, SEO, and content management.',
+    image: '/images/why-2.jpg',
+    fallback: '/images/hero-1.jpg',
+  },
+  {
+    num: '02',
+    title: 'Business Development & Visibility',
+    short: 'Expand business division pages, project portfolio, company news, digital marketing, supplier registration, and business development reporting.',
+    image: '/images/why-3.jpg',
+    fallback: '/images/hero-2.jpg',
+  },
+  {
+    num: '03',
+    title: 'Customer & Supplier Services',
+    short: 'Evaluate customer enquiry accounts, service portals, online product catalogue, quotation tracking, CRM, and supplier relationship management.',
+    image: '/images/why-4.jpg',
+    fallback: '/images/hero-3.jpg',
+  },
+  {
+    num: '04',
+    title: 'E-Commerce & Operations',
+    short: 'Where commercially justified: online sales, payment gateway, inventory management, order tracking, procurement workflows, logistics tracking, and accounting integrations.',
+    image: '/images/why-5.jpg',
+    fallback: '/images/hero-4.jpg',
+  },
+  {
+    num: '05',
+    title: 'Integrated Management',
+    short: 'Evaluate connecting finance, HR, procurement, inventory, sales, project management, logistics, and reporting.',
+    image: '/images/why-6.jpg',
+    fallback: '/images/journey-banner.jpg',
+  },
+  {
+    num: '06',
+    title: 'National & International Expansion',
+    short: 'Prepare the platform for additional provincial offices, new divisions, national distribution, regional partnerships, and international suppliers and customers.',
+    image: '/images/why-1.jpg',
+    fallback: '/images/capability-feature.jpg',
+  },
+];
+---
+
+<!-- Scroll-driven horizontal track section -->
+<section
+  id="growth-roadmap-section"
+  class="relative bg-brand-light py-24 overflow-hidden"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-14 text-center">
+    <div class="flex items-center justify-center gap-2.5 mb-3">
+      <!-- Small moving vehicle/arrow icon like reference -->
+      <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+      </svg>
+      <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
+        Working Process
+      </span>
+    </div>
+
+    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark leading-tight max-w-3xl mx-auto">
+      Phased Roadmap to Help Build Our Enterprise
+    </h2>
+    <p class="mt-4 text-brand-text text-sm sm:text-base max-w-2xl mx-auto">
+      GEE &amp; SONS is developing its business and digital platform in six structured phases. Expansion at each stage is subject to business performance, capital, operational capacity, and market demand.
+    </p>
+  </div>
+
+  <!-- Sticky Scroll Wrapper -->
+  <div id="growth-pin-wrap" class="relative h-[220vh]">
+
+    <!-- Sticky Viewport -->
+    <div class="sticky top-20 h-[78vh] flex flex-col justify-center overflow-hidden">
+
+      <!-- Top dashed progress line with arrow markers & numbers -->
+      <div class="relative max-w-7xl w-full mx-auto px-6 sm:px-10 mb-8">
+        <div class="relative flex items-center justify-between">
+          <!-- Continuous dashed line behind badges -->
+          <div class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-px border-t border-dashed border-gray-300 -z-0"></div>
+
+          <!-- Orange progress fill line driven by JS scroll -->
+          <div
+            id="growth-line-progress"
+            class="absolute left-0 top-1/2 -translate-y-1/2 h-0.5 bg-brand-accent transition-all duration-150"
+            style="width: 0%;"
+          ></div>
+
+          <!-- Small orange chevron/plane markers along the line (desktop) -->
+          <div class="hidden md:flex absolute inset-x-0 top-1/2 -translate-y-1/2 justify-around pointer-events-none px-16">
+            <svg class="h-4 w-4 text-brand-accent -rotate-45" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            <svg class="h-4 w-4 text-brand-accent -rotate-45" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+            <svg class="h-4 w-4 text-brand-accent -rotate-45" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+            </svg>
+          </div>
+
+          <!-- Step number pills -->
+          {phases.map((p, i) => (
+            <div
+              class="growth-step-badge relative z-10 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white border border-gray-200 shadow-sm flex items-center justify-center text-xs sm:text-sm font-extrabold text-brand-dark transition-all duration-300"
+              data-badge={i}
+            >
+              {p.num}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Horizontal Sliding Cards Track -->
+      <div class="relative max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          id="growth-track"
+          class="flex items-stretch gap-6 sm:gap-10 will-change-transform transition-transform duration-200 ease-out"
+          style="transform: translateX(0px);"
+        >
+          {phases.map((p, i) => (
+            <div class="growth-card shrink-0 w-[290px] sm:w-[340px] flex flex-col items-center text-center group">
+
+              <!-- Circular Photo Frame + Chevrons Row -->
+              <div class="flex items-center w-full justify-center relative">
+
+                <!-- Outer subtle ring -->
+                <div class="relative p-1.5 rounded-full border border-gray-300/80 group-hover:border-brand-accent transition-colors">
+                  <!-- Inner orange ring -->
+                  <div class="p-1 rounded-full border border-brand-accent/40">
+                    <!-- Circular Photo -->
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden bg-brand-dark shadow-md">
+                      <img
+                        src={p.image}
+                        alt={p.title}
+                        class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500"
+                        onerror={`this.onerror=null;this.src='${p.fallback}';`}
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Double Chevron right arrows between cards (matching reference) -->
+                {i < phases.length - 1 && (
+                  <div class="hidden sm:flex flex-col -space-y-4 ml-3 text-brand-accent/45 select-none pointer-events-none" aria-hidden="true">
+                    <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <svg class="h-12 w-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              <!-- Phase label + Title + Description -->
+              <div class="mt-5 px-2">
+                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-accent">
+                  Phase {p.num}
+                </span>
+                <h3 class="mt-1.5 text-lg sm:text-xl font-extrabold text-brand-dark leading-snug">
+                  {p.title}
+                </h3>
+                <p class="mt-2 text-xs sm:text-sm text-brand-text leading-relaxed">
+                  {p.short}
+                </p>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Manual Prev/Next + Progress indicator under track -->
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-8 flex items-center justify-between">
+        <div class="text-xs font-semibold text-gray-500">
+          Scroll down to slide through phases, or use the buttons
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            id="growth-prev"
+            aria-label="Previous phase"
+            class="w-10 h-10 rounded-full bg-brand-dark hover:bg-brand-accent text-white flex items-center justify-center transition-colors shadow"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="growth-next"
+            aria-label="Next phase"
+            class="w-10 h-10 rounded-full bg-brand-accent hover:bg-orange-600 text-white flex items-center justify-center transition-colors shadow"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.getElementById('growth-roadmap-section');
+  const pinWrap = document.getElementById('growth-pin-wrap');
+  const track = document.getElementById('growth-track') as HTMLElement | null;
+  const lineProgress = document.getElementById('growth-line-progress');
+  const badges = Array.from(document.querySelectorAll('.growth-step-badge')) as HTMLElement[];
+  const prevBtn = document.getElementById('growth-prev');
+  const nextBtn = document.getElementById('growth-next');
+
+  function getMaxScrollX() {
+    if (!track) return 0;
+    return Math.max(0, track.scrollWidth - window.innerWidth + 64);
+  }
+
+  function setProgress(progress01: number) {
+    const p = Math.max(0, Math.min(1, progress01));
+    if (track) {
+      const maxX = getMaxScrollX();
+      track.style.transform = `translateX(-${Math.round(p * maxX)}px)`;
+    }
+    if (lineProgress) {
+      lineProgress.style.width = `${p * 100}%`;
+    }
+    // Highlight active badge
+    const activeIdx = Math.min(badges.length - 1, Math.round(p * (badges.length - 1)));
+    badges.forEach((b, i) => {
+      if (i <= activeIdx) {
+        b.classList.add('bg-brand-accent', 'text-white', 'border-brand-accent', 'shadow-lg', 'shadow-brand-accent/30');
+        b.classList.remove('bg-white', 'text-brand-dark', 'border-gray-200');
+      } else {
+        b.classList.remove('bg-brand-accent', 'text-white', 'border-brand-accent', 'shadow-lg', 'shadow-brand-accent/30');
+        b.classList.add('bg-white', 'text-brand-dark', 'border-gray-200');
+      }
+    });
+  }
+
+  function updateOnScroll() {
+    if (!pinWrap) return;
+    const rect = pinWrap.getBoundingClientRect();
+    const total = pinWrap.offsetHeight - window.innerHeight;
+    if (total <= 0) return;
+    const scrolled = -rect.top;
+    const progress = scrolled / total;
+    setProgress(progress);
+  }
+
+  let manualOffset = 0;
+  function stepManual(dir: number) {
+    const maxX = getMaxScrollX();
+    if (!maxX) return;
+    const stepPx = 340;
+    const currentX = Math.abs(parseFloat((track?.style.transform.match(/translateX\(-?([\d.]+)px\)/) || ['', '0'])[1] || '0'));
+    manualOffset = Math.max(0, Math.min(maxX, currentX + dir * stepPx));
+    const p = manualOffset / maxX;
+    setProgress(p);
+  }
+
+  prevBtn?.addEventListener('click', () => stepManual(-1));
+  nextBtn?.addEventListener('click', () => stepManual(1));
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  window.addEventListener('resize', updateOnScroll);
+  updateOnScroll();
+</script>

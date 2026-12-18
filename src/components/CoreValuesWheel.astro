@@ -1,0 +1,199 @@
+---
+const values = [
+  {
+    num: '01',
+    title: 'Integrity & Honesty',
+    short: 'Integrity',
+    desc: 'We conduct business transparently and ethically in every engagement.',
+    color: '#FF5E14',
+    icon: 'M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4zm-1.5 9.5l3.5 3.5 4.5-4.5',
+  },
+  {
+    num: '02',
+    title: 'Excellence & Quality',
+    short: 'Excellence',
+    desc: 'We pursue high standards across every service we deliver.',
+    color: '#D4AF37',
+    icon: 'M12 15l-4 2 1-4.5L5.5 9l4.5-.5L12 4l2 4.5 4.5.5L15 12.5 16 17l-4-2z',
+  },
+  {
+    num: '03',
+    title: 'Customer Focus',
+    short: 'Customer Focus',
+    desc: 'We place clients at the centre of our decisions and delivery.',
+    color: '#FF5E14',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+  {
+    num: '04',
+    title: 'Accountability',
+    short: 'Accountability',
+    desc: 'We take responsibility for our commitments and outcomes.',
+    color: '#D4AF37',
+    icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z',
+  },
+  {
+    num: '05',
+    title: 'Innovation',
+    short: 'Innovation',
+    desc: 'We embrace continuous improvement and new ideas.',
+    color: '#FF5E14',
+    icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+  },
+  {
+    num: '06',
+    title: 'Teamwork & Respect',
+    short: 'Teamwork',
+    desc: 'We work together with respect for all stakeholders.',
+    color: '#D4AF37',
+    icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+  {
+    num: '07',
+    title: 'National Pride',
+    short: 'National Pride',
+    desc: 'We contribute to Papua New Guinea\'s economic development.',
+    color: '#FF5E14',
+    icon: 'M3 21v-4m14 4h6m5 5a3 3 0 10-6 0zm-15 0a3 3 0 10-6 0zm1-12a3 3 0 106 0 3 3 0 00-6 0zm11 5a3 3 0 11-6 0 3 3 0 016 0z',
+  },
+  {
+    num: '08',
+    title: 'Sustainability',
+    short: 'Sustainability',
+    desc: 'We create long-term value for our community and partners.',
+    color: '#D4AF37',
+    icon: 'M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z',
+  },
+];
+---
+
+<div class="w-full">
+  <div class="hidden lg:flex relative w-[680px] h-[680px] mx-auto items-center justify-center select-none">
+
+    <div class="absolute inset-12 rounded-full bg-gradient-to-tr from-brand-accent/5 via-brand-gold/5 to-brand-dark/5 blur-2xl pointer-events-none"></div>
+    <div class="absolute inset-[72px] rounded-full border border-dashed border-brand-dark/15 pointer-events-none"></div>
+
+    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 680 680">
+      <g stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 4">
+        <line x1="340" y1="340" x2="340" y2="98" />
+        <line x1="340" y1="340" x2="511" y2="169" />
+        <line x1="340" y1="340" x2="582" y2="340" />
+        <line x1="340" y1="340" x2="511" y2="511" />
+        <line x1="340" y1="340" x2="340" y2="582" />
+        <line x1="340" y1="340" x2="169" y2="511" />
+        <line x1="340" y1="340" x2="98" y2="340" />
+        <line x1="340" y1="340" x2="169" y2="169" />
+      </g>
+
+      <circle
+        cx="340"
+        cy="340"
+        r="145"
+        fill="none"
+        stroke="#0B1528"
+        stroke-width="14"
+        stroke-opacity="0.08"
+      />
+      <circle
+        cx="340"
+        cy="340"
+        r="145"
+        fill="none"
+        stroke="url(#wheelGrad)"
+        stroke-width="10"
+        stroke-dasharray="106 8"
+        stroke-linecap="butt"
+        transform="rotate(-90 340 340)"
+      />
+      <defs>
+        <linearGradient id="wheelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FF5E14" />
+          <stop offset="50%" stop-color="#D4AF37" />
+          <stop offset="100%" stop-color="#FF5E14" />
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="relative z-10 w-52 h-52 rounded-full bg-brand-white border-4 border-brand-dark shadow-2xl flex flex-col items-center justify-center text-center p-4">
+      <div class="w-10 h-1 bg-brand-accent rounded-full mb-3"></div>
+      <span class="text-[10px] font-extrabold uppercase tracking-[0.25em] text-brand-accent">GEE &amp; SONS</span>
+      <h3 class="text-2xl font-extrabold text-brand-dark leading-tight mt-1">
+        Core<br />Values
+      </h3>
+      <span class="text-[10px] text-brand-text font-semibold mt-1">8 Principles</span>
+    </div>
+
+    {values.map((v, i) => {
+      const angle = (-90 + i * 45) * (Math.PI / 180);
+      const radius = 242;
+      const x = Math.round(340 + radius * Math.cos(angle));
+      const y = Math.round(340 + radius * Math.sin(angle));
+
+      return (
+        <div
+          class="group absolute z-20 w-36 h-36 -ml-[72px] -mt-[72px]"
+          style={`left: ${x}px; top: ${y}px;`}
+        >
+          <div
+            class="relative w-full h-full rounded-full bg-brand-white border-[3px] shadow-lg group-hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center p-3 text-center cursor-default"
+            style={`border-color: ${v.color}; box-shadow: 0 10px 25px -5px ${v.color}33;`}
+          >
+            <span
+              class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full text-[10px] font-extrabold text-white flex items-center justify-center shadow"
+              style={`background-color: ${v.color};`}
+            >
+              {v.num}
+            </span>
+
+            <div
+              class="w-10 h-10 rounded-full flex items-center justify-center mb-1.5"
+              style={`background-color: ${v.color}18; color: ${v.color};`}
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d={v.icon} />
+              </svg>
+            </div>
+
+            <div class="text-[11px] font-extrabold text-brand-dark uppercase tracking-wide leading-tight">
+              {v.short}
+            </div>
+          </div>
+
+          <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-200 absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-48 bg-brand-dark text-white text-[11px] leading-snug p-3 rounded-lg shadow-xl z-30 text-center border border-white/10">
+            <div class="font-bold text-brand-accent mb-0.5">{v.title}</div>
+            {v.desc}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+
+  <div class="lg:hidden max-w-2xl mx-auto">
+    <div class="flex flex-col items-center mb-8">
+      <div class="w-32 h-32 rounded-full bg-brand-white border-4 border-brand-dark shadow-lg flex flex-col items-center justify-center text-center p-3">
+        <span class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-brand-accent">GEE &amp; SONS</span>
+        <span class="text-lg font-extrabold text-brand-dark leading-tight mt-0.5">Core Values</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      {values.map((v) => (
+        <div
+          class="bg-brand-white rounded-2xl p-4 border-2 shadow-sm flex flex-col items-center text-center"
+          style={`border-color: ${v.color}55;`}
+        >
+          <div
+            class="w-10 h-10 rounded-full flex items-center justify-center mb-2"
+            style={`background-color: ${v.color}18; color: ${v.color};`}
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" d={v.icon} />
+            </svg>
+          </div>
+          <div class="text-xs font-extrabold text-brand-dark">{v.short}</div>
+          <p class="mt-1 text-[10px] text-brand-text leading-snug">{v.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

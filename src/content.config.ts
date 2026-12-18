@@ -9,6 +9,7 @@ const businesses = defineCollection({
     order: z.number(),
     status: z.enum(['active', 'under-development', 'planned']).default('under-development'),
     icon: z.string(),
+    image: z.string().optional(),
     summary: z.string(),
     marketFocus: z.string().optional(),
     targetCustomers: z.array(z.string()).default([]),

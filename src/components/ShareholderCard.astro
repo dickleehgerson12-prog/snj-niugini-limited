@@ -1,0 +1,74 @@
+---
+export interface Props {
+  name: string;
+  role: string;
+  percent: number;
+  initials: string;
+  image?: string;
+}
+
+const { name, role, percent, initials, image } = Astro.props;
+---
+
+<div class="group flex flex-col items-center text-center">
+
+  <!-- Angled Card Frame (Template-inspired silhouette) -->
+  <div class="relative w-full max-w-[280px]">
+
+    <!-- Main Visual Frame with clipped top-right & bottom-left corners -->
+    <div
+      class="relative h-72 w-full overflow-hidden bg-brand-dark shadow-md group-hover:shadow-2xl transition-all duration-300 border border-white/10 group-hover:border-brand-accent/60"
+      style="border-radius: 24px 72px 24px 24px;"
+    >
+      {image ? (
+        <img
+          src={image}
+          alt={name}
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+        />
+      ) : (
+        <div class="relative w-full h-full bg-gradient-to-br from-brand-dark via-brand-surface to-brand-dark flex items-center justify-center">
+          <div
+            class="absolute inset-0 opacity-20"
+            style="background-image: radial-gradient(#FF5E14 1.2px, transparent 1.2px); background-size: 18px 18px;"
+          ></div>
+          <div class="absolute w-44 h-44 rounded-full border border-brand-gold/25"></div>
+          <div class="absolute w-56 h-56 rounded-full border border-brand-accent/15"></div>
+
+          <div class="relative z-10 w-24 h-24 rounded-2xl bg-brand-dark/90 border-2 border-brand-gold/70 flex items-center justify-center shadow-2xl">
+            <span class="text-brand-gold font-extrabold text-3xl tracking-wider">{initials}</span>
+          </div>
+
+          <span class="absolute bottom-3 left-4 text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
+            GEE &amp; SONS
+          </span>
+        </div>
+      )}
+
+      <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/70 via-transparent to-transparent pointer-events-none"></div>
+
+      <div class="absolute bottom-4 right-4 z-10 w-12 h-12 rounded-full bg-brand-accent text-brand-white flex items-center justify-center shadow-lg shadow-brand-accent/40 border-2 border-white/20 group-hover:scale-110 transition-transform">
+        <span class="text-xs font-extrabold tracking-tight">{percent}%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="mt-5 w-full max-w-[280px]">
+    <h3 class="text-xl font-extrabold text-brand-dark group-hover:text-brand-accent transition-colors">
+      {name}
+    </h3>
+    <p class="text-sm text-brand-text mt-0.5">{role}</p>
+
+    <div class="mt-4">
+      <div class="flex justify-between text-[11px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
+        <span>Shareholding</span>
+        <span class="text-brand-accent">{percent}%</span>
+      </div>
+      <div class="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+        <div class="bg-brand-accent h-2 rounded-full transition-all duration-700" style={`width: ${percent}%`}></div>
+      </div>
+    </div>
+  </div>
+
+</div>

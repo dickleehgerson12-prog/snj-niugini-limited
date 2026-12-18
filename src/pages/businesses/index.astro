@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
+import DivisionCard from '../../components/DivisionCard.astro';
 
 const businesses = (await getCollection('businesses')).sort((a, b) => a.data.order - b.data.order);
 ---
@@ -21,25 +22,16 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
   <!-- DIVISIONS GRID -->
   <section class="bg-brand-light py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
         {businesses.map((b) => (
-          <a href={`/businesses/${b.id}`} class="group bg-brand-white rounded-lg p-6 shadow-sm hover:shadow-xl transition-all duration-300 border-t-4 border-brand-accent flex flex-col">
-            <div class="w-12 h-12 rounded-lg bg-brand-accent/10 flex items-center justify-center mb-4">
-              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d={b.data.icon} />
-              </svg>
-            </div>
-            <h2 class="text-lg font-bold text-brand-dark leading-snug mb-2 group-hover:text-brand-accent transition-colors">{b.data.title}</h2>
-            <p class="text-sm text-brand-text leading-relaxed flex-grow">{b.data.summary}</p>
-            <div class="mt-4 flex items-center justify-between">
-              <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">
-                Under Development
-              </span>
-              <span class="text-sm font-semibold text-brand-dark group-hover:text-brand-accent transition-colors">
-                View Details &rarr;
-              </span>
-            </div>
-          </a>
+          <DivisionCard
+            title={b.data.title}
+            summary={b.data.summary}
+            icon={b.data.icon}
+            slug={b.id}
+            image={b.data.image}
+            status={b.data.status}
+          />
         ))}
       </div>
     </div>
@@ -51,8 +43,8 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
       <h2 class="text-3xl font-extrabold text-brand-white">Have a requirement in one of our divisions?</h2>
       <p class="mt-4 text-gray-300">Submit a quotation request or register your interest and our team will respond.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href="/quotation" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Request a Quotation</a>
-        <a href="/contact" class="border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3 rounded-md transition-colors">Contact Us</a>
+        <a href="/quotation" class="bg-brand-accent hover:bg-orange-600 text-brand-white font-bold px-7 py-3 rounded-full transition-colors">Request a Quotation</a>
+        <a href="/contact" class="border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold px-7 py-3 rounded-full transition-colors">Contact Us</a>
       </div>
     </div>
   </section>
