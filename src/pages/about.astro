@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import ShareholderCard from '../components/ShareholderCard.astro';
 import CoreValuesWheel from '../components/CoreValuesWheel.astro';
 import GrowthRoadmapScroll from '../components/GrowthRoadmapScroll.astro';
@@ -37,46 +38,13 @@ const advantages = [
 
 <Layout title="About Us" description="Learn about GEE & SONS INVESTMENT LIMITED — a 100% Papua New Guinean owned diversified enterprise. Company overview, ownership, mission, vision, governance, market coverage, HSE & compliance, CSR, and growth strategy.">
 
-  <!-- ==========================================
-       1. FULL-BLEED PHOTO HERO (Template-inspired)
-       ========================================== -->
-  <section class="relative min-h-[320px] sm:min-h-[340px] flex items-center overflow-hidden bg-brand-dark">
-
-    <!-- Background Image (Place /images/hero-1.jpg or /images/about-hero.jpg) -->
-    <div class="absolute inset-0">
-      <img
-        src="/images/about-hero.jpg"
-        alt="About GEE & SONS INVESTMENT LIMITED"
-        class="w-full h-full object-cover object-center"
-        onerror="this.src='/images/hero-1.jpg'"
-      />
-      <!-- Balanced dark navy scrim so photo is clearly visible -->
-      <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/65 to-brand-dark/35"></div>
-    </div>
-
-    <!-- Hero Content -->
-    <div class="relative z-10 max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12 w-full py-16">
-      <div class="flex items-center gap-5">
-
-        <!-- Left Vertical Orange Bar -->
-        <div class="w-1.5 h-20 sm:h-24 bg-brand-accent rounded-full shrink-0 shadow-lg shadow-brand-accent/40"></div>
-
-        <div>
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-none">
-            About Us
-          </h1>
-
-          <!-- Breadcrumb: Home → About Us -->
-          <nav class="mt-4 flex items-center gap-2 text-sm font-semibold" aria-label="Breadcrumb">
-            <a href="/" class="text-brand-accent hover:text-orange-400 transition-colors">Home</a>
-            <span class="text-white/70">→</span>
-            <span class="text-white">About Us</span>
-          </nav>
-        </div>
-
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title="About Us"
+    eyebrow="Corporate Profile"
+    breadcrumb="About Us"
+    image="/images/about-hero.jpg"
+    fallbackImage="/images/hero-1.jpg"
+  />
 
   <!-- ==========================================
        2. MODERN ANGLED BENTO STRIP (Template-inspired, Verified Facts Only)

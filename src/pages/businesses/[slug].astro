@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -28,33 +29,14 @@ const statusLabel =
 
 <Layout title={b.title} description={b.summary}>
 
-  <!-- PAGE HEADER -->
-  <section class="bg-brand-dark text-brand-white py-20">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      <nav class="text-sm text-gray-400 mb-6">
-        <a href="/" class="hover:text-brand-accent transition-colors">Home</a>
-        <span class="mx-2">/</span>
-        <a href="/businesses" class="hover:text-brand-accent transition-colors">Our Businesses</a>
-        <span class="mx-2">/</span>
-        <span class="text-gray-200">{b.title}</span>
-      </nav>
-
-      <div class="flex items-start gap-5">
-        <div class="w-16 h-16 rounded-xl bg-brand-accent/15 flex items-center justify-center shrink-0">
-          <svg class="h-8 w-8 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d={b.icon} />
-          </svg>
-        </div>
-        <div>
-          <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/15 px-3 py-1 rounded mb-3">
-            {statusLabel}
-          </span>
-          <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-white leading-tight">{b.title}</h1>
-          <p class="mt-4 text-lg text-gray-300 max-w-2xl">{b.summary}</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <PageHero
+    title={b.title}
+    eyebrow={statusLabel}
+    description={b.summary}
+    breadcrumb={b.title}
+    image={b.image || '/images/hero-2.jpg'}
+    fallbackImage="/images/hero-1.jpg"
+  />
 
   <!-- MAIN CONTENT -->
   <section class="bg-brand-white py-16">

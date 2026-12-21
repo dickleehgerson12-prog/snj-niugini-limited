@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 
 const divisions = [
   { name: 'Logistics', desc: 'Freight coordination, domestic transportation, warehousing, procurement support and courier services.' },
@@ -15,20 +16,23 @@ const divisions = [
 
 <Layout title="Company Profile" description="Downloadable company profile for GEE & SONS INVESTMENT LIMITED — overview, ownership, mission, vision, values, and business divisions.">
 
-  <section class="bg-brand-dark text-brand-white py-16 print:bg-white print:text-black">
-    <div class="max-w-[1320px] mx-auto px-5 sm:px-8 lg:px-12">
-      <div class="flex items-center justify-between mb-6">
-        <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em] print:text-black">Company Profile</span>
-        <button onclick="window.print()" class="print:hidden bg-brand-accent hover:bg-orange-600 text-brand-white font-bold text-sm px-5 py-2.5 rounded-md transition-colors">
-          Download / Print as PDF
-        </button>
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-brand-white print:text-black leading-tight">
-        GEE &amp; SONS INVESTMENT LIMITED
-      </h1>
-      <p class="mt-4 text-lg text-gray-300 print:text-gray-700">Company Profile · 2026</p>
+  <PageHero
+    title="Company Profile"
+    eyebrow="Corporate Document"
+    description="Download or print the official company profile of GEE & SONS INVESTMENT LIMITED."
+    breadcrumb="Company Profile"
+    image="/images/hero-3.jpeg"
+    minHeight="min-h-[320px] sm:min-h-[360px]"
+  />
+
+  <!-- Print button bar -->
+  <div class="bg-brand-light py-4 print:hidden">
+    <div class="max-w-[1560px] mx-auto px-6 lg:px-10 flex justify-end">
+      <button onclick="window.print()" class="bg-brand-accent hover:bg-orange-600 text-white font-bold text-sm px-6 py-2.5 rounded-full transition-colors">
+        Download / Print as PDF
+      </button>
     </div>
-  </section>
+  </div>
 
   <article class="bg-brand-white py-16 print:py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 print:space-y-6">
