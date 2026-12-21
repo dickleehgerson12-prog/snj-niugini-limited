@@ -263,92 +263,83 @@ const navLinks = [
       <slot />
     </main>
 
-    <!-- FOOTER -->
-    <footer class="bg-brand-dark text-gray-300 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
+    <!-- ==========================================
+         NEWSLETTER + FLOATING FOOTER CARD
+         ========================================== -->
+    <footer class="relative bg-brand-dark text-gray-300 mt-auto overflow-hidden">
 
-          <!-- Brand column -->
+      <!-- Background Image + Dark Overlay -->
+      <div class="absolute inset-0">
+        <img
+          src="/images/hero-2.jpg"
+          alt="GEE & SONS Footer Background"
+          class="w-full h-full object-cover object-center opacity-25"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/95 via-brand-dark/90 to-[#050A14]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-[1560px] mx-auto px-6 lg:px-10 pt-16 pb-10">
+
+        <!-- 1. NEWSLETTER STRIP (Top) -->
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-12 border-b border-white/10">
           <div>
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-full bg-brand-dark border-2 border-brand-gold flex items-center justify-center">
-                  <span class="text-brand-gold font-extrabold text-sm">G&amp;S</span>
-              </div>
-              <div class="leading-tight">
-                <div class="text-brand-white font-extrabold tracking-wide">GEE &amp; SONS</div>
+            <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">Stay Informed</span>
+            <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+              Subscribe Our Newsletter
+            </h2>
+          </div>
+
+          <form
+            action="https://formspree.io/f/YOUR_FORM_ID"
+            method="POST"
+            class="flex items-center w-full lg:w-[480px] bg-white/[0.06] border border-white/15 rounded-full p-1.5 backdrop-blur-md"
+          >
+            <input type="hidden" name="_form_type" value="newsletter" />
+            <input type="hidden" name="_subject" value="Newsletter Subscription — GEE & SONS" />
+            <div class="hidden"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="Your Email"
+              class="flex-grow bg-transparent px-5 py-2.5 text-sm text-white placeholder-gray-400 outline-none"
+            />
+            <button
+              type="submit"
+              class="bg-brand-accent hover:bg-orange-600 text-white text-sm font-bold px-6 py-3 rounded-full transition-colors inline-flex items-center gap-2 shrink-0"
+            >
+              Subscribe
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+              </svg>
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. FLOATING ROUNDED DARK FOOTER CARD -->
+        <div class="mt-10 bg-[#101826]/95 backdrop-blur-xl border border-white/15 rounded-3xl p-8 sm:p-12 shadow-2xl">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+
+            <!-- Column 1: Brand + Social (4 cols) -->
+            <div class="lg:col-span-4">
+              <a href="/" class="flex items-center gap-3 mb-5" aria-label="GEE & SONS Home">
+                <div class="w-12 h-12 rounded-full bg-brand-dark border-2 border-brand-gold flex items-center justify-center">
+                  <span class="text-brand-gold font-extrabold text-base tracking-tight">G&amp;S</span>
+                </div>
+                <div class="leading-tight">
+                  <div class="text-white font-extrabold text-lg tracking-wide">GEE &amp; SONS</div>
                   <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Investment Limited</div>
-              </div>
-            </div>
-            <p class="text-sm leading-relaxed text-gray-400">
-              Building Opportunities. Delivering Solutions.
-            </p>
-            <p class="text-sm leading-relaxed text-gray-400 mt-3">
-              100% Papua New Guinean owned diversified enterprise based in Port Moresby, National Capital District.
-            </p>
-          </div>
+                </div>
+              </a>
 
-          <!-- Contact column -->
-          <div>
-            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Contact</h4>
-            <ul class="space-y-3 text-sm text-gray-400">
-              <li>
-                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Office</span>
-                Gerehu Stage 2, Port Moresby, NCD
-              </li>
-              <li>
-                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Phone / WhatsApp</span>
-                <a href="tel:+67573435622" class="hover:text-brand-accent transition-colors">+675 7343 5622</a>
-              </li>
-              <li>
-                <span class="block text-gray-500 text-xs uppercase tracking-wide mb-0.5">Email</span>
-                <a href="mailto:geeandsons@gmail.com" class="hover:text-brand-accent transition-colors">geeandsons@gmail.com</a>
-              </li>
-            </ul>
-          </div>
+              <p class="text-sm text-gray-400 leading-relaxed max-w-xs">
+                Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby, NCD.
+              </p>
 
-          <!-- Opening hours -->
-          <div>
-            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Opening Hours</h4>
-            <ul class="space-y-2.5 text-sm text-gray-400">
-              <li class="flex justify-between gap-4">
-                <span>Mon – Fri</span>
-                <span class="font-semibold text-brand-white">8:30 AM – 5:00 PM</span>
-              </li>
-              <li class="flex justify-between gap-4">
-                <span>Sat – Sun</span>
-                <span class="font-semibold text-brand-accent">Closed</span>
-              </li>
-            </ul>
-            <p class="mt-3 text-xs leading-relaxed text-gray-500">
-              PNG time. After-hours enquiries are answered on the next business day.
-            </p>
-          </div>
-
-          <!-- Quick links -->
-          <div>
-            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Quick Links</h4>
-            <ul class="space-y-2.5 text-sm text-gray-400">
-              <li><a href="/about" class="hover:text-brand-accent transition-colors">About Us</a></li>
-              <li><a href="/businesses" class="hover:text-brand-accent transition-colors">Our Businesses</a></li>
-              <li><a href="/suppliers" class="hover:text-brand-accent transition-colors">Suppliers &amp; Partnerships</a></li>
-              <li><a href="/news" class="hover:text-brand-accent transition-colors">News &amp; Updates</a></li>
-              <li><a href="/careers" class="hover:text-brand-accent transition-colors">Careers</a></li>
-            </ul>
-          </div>
-
-          <!-- Engagement column -->
-          <div>
-            <h4 class="text-brand-white text-sm font-bold uppercase tracking-wider mb-4">Get in Touch</h4>
-            <ul class="space-y-2.5 text-sm text-gray-400">
-              <li><a href="/quotation" class="hover:text-brand-accent transition-colors">Request a Quotation</a></li>
-              <li><a href="/contact" class="hover:text-brand-accent transition-colors">General Enquiry</a></li>
-              <li><a href="/suppliers" class="hover:text-brand-accent transition-colors">Become a Supplier</a></li>
-              <li><a href="/company-profile" class="hover:text-brand-accent transition-colors">Company Profile</a></li>
-              <li><a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy Notice</a></li>
-            </ul>
-            <div class="mt-5">
-              <p class="mb-2 text-[10px] font-bold uppercase tracking-wider text-gray-500">Our Social Links</p>
-              <div class="flex items-center gap-2">
+              <!-- Social Icons -->
+              <div class="mt-6 flex items-center gap-2.5">
                 {socialLinks.map((social) => (
                   <a
                     href={social.href}
@@ -356,7 +347,7 @@ const navLinks = [
                     rel={social.href !== '#' ? 'noopener noreferrer' : undefined}
                     aria-label={social.label}
                     title={`${social.name}${social.href === '#' ? ' (Coming Soon)' : ''}`}
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-gray-300 transition-colors hover:bg-brand-accent hover:text-white"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-brand-accent text-white flex items-center justify-center transition-colors border border-white/10"
                   >
                     {social.icon === 'whatsapp' && (
                       <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
@@ -382,16 +373,87 @@ const navLinks = [
                 ))}
               </div>
             </div>
+
+            <!-- Column 2: Quick Links (2.5 cols) -->
+            <div class="lg:col-span-2">
+              <h4 class="text-white text-base font-extrabold mb-4 relative pb-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-brand-accent">
+                Quick Links
+              </h4>
+              <ul class="space-y-2.5 text-sm text-gray-400">
+                <li><a href="/about" class="hover:text-brand-accent transition-colors">About Us</a></li>
+                <li><a href="/businesses" class="hover:text-brand-accent transition-colors">Our Services</a></li>
+                <li><a href="/suppliers" class="hover:text-brand-accent transition-colors">Suppliers &amp; Partnerships</a></li>
+                <li><a href="/news" class="hover:text-brand-accent transition-colors">News &amp; Updates</a></li>
+                <li><a href="/careers" class="hover:text-brand-accent transition-colors">Careers</a></li>
+                <li><a href="/contact" class="hover:text-brand-accent transition-colors">Contact Us</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 3: Our Services (3 cols) -->
+            <div class="lg:col-span-3">
+              <h4 class="text-white text-base font-extrabold mb-4 relative pb-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-brand-accent">
+                Our Services
+              </h4>
+              <ul class="space-y-2.5 text-sm text-gray-400">
+                <li><a href="/businesses/logistics" class="hover:text-brand-accent transition-colors">Logistics &amp; Freight</a></li>
+                <li><a href="/businesses/real-estate" class="hover:text-brand-accent transition-colors">Real Estate &amp; Property</a></li>
+                <li><a href="/businesses/construction" class="hover:text-brand-accent transition-colors">Construction &amp; Civil Works</a></li>
+                <li><a href="/businesses/professional-services" class="hover:text-brand-accent transition-colors">Professional Services</a></li>
+                <li><a href="/businesses/technology-solutions" class="hover:text-brand-accent transition-colors">Technology Solutions</a></li>
+                <li><a href="/businesses/other-products-services" class="hover:text-brand-accent transition-colors">Other Products &amp; Agriculture</a></li>
+              </ul>
+            </div>
+
+            <!-- Column 4: Opening Hours (3 cols) -->
+            <div class="lg:col-span-3">
+              <h4 class="text-white text-base font-extrabold mb-4 relative pb-2.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-10 after:h-0.5 after:bg-brand-accent">
+                Opening Hours
+              </h4>
+
+              <ul class="space-y-3 text-sm">
+                <li class="flex justify-between text-gray-400">
+                  <span>Week Days</span>
+                  <span class="text-gray-200 font-semibold">8:30 AM – 5:00 PM</span>
+                </li>
+                <li class="flex justify-between text-gray-400">
+                  <span>Saturday</span>
+                  <span class="text-gray-200 font-semibold">Closed</span>
+                </li>
+                <li class="flex justify-between text-gray-400">
+                  <span>Sunday</span>
+                  <span class="text-gray-200 font-semibold">Closed</span>
+                </li>
+              </ul>
+
+              <p class="mt-3 text-[11px] text-gray-500">
+                PNG time. After-hours enquiries answered next business day.
+              </p>
+
+              <a
+                href="/contact"
+                class="mt-5 inline-flex items-center justify-center bg-white hover:bg-brand-accent hover:text-white text-brand-dark font-extrabold text-xs px-6 py-3 rounded-full transition-colors shadow"
+              >
+                Contact Us
+              </a>
+            </div>
+
           </div>
         </div>
-      </div>
 
-      <!-- Bottom bar -->
-      <div class="border-t border-brand-surface">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-gray-500">
-          <p>&copy; {new Date().getFullYear()} GEE &amp; SONS INVESTMENT LIMITED. All Rights Reserved.</p>
-          <p>Registered in Papua New Guinea.</p>
+        <!-- 3. BOTTOM COPYRIGHT BAR (Outside Card) -->
+        <div class="mt-8 pt-2 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
+          <p>
+            Copyright &copy; {new Date().getFullYear()}
+            <span class="text-brand-accent font-bold">GEE &amp; SONS INVESTMENT LIMITED</span>.
+            All Rights Reserved.
+          </p>
+          <div class="flex items-center gap-4">
+            <a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy Policy</a>
+            <span class="text-white/20">|</span>
+            <a href="/terms" class="hover:text-brand-accent transition-colors">Terms &amp; Condition</a>
+          </div>
         </div>
+
       </div>
     </footer>
 

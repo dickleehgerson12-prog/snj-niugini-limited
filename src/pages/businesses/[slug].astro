@@ -19,117 +19,414 @@ const { business } = Astro.props;
 const { Content } = await render(business);
 const b = business.data;
 
+const allBusinesses = (await getCollection('businesses'))
+  .sort((x, y) => x.data.order - y.data.order);
+
 const statusLabel =
   b.status === 'active'
     ? 'Currently Operating'
     : b.status === 'planned'
     ? 'Planned'
     : 'Under Development';
+
+const FORMSPREE_ID = 'https://formspree.io/f/YOUR_FORM_ID';
+
+const divisionWhyPoints = [
+  'Clear, transparent quotation and requirement review process',
+  'Structured governance and professional operating standards',
+  '100% Papua New Guinean owned with local Port Moresby market focus',
+  'Designed to scale into provincial and national coverage',
+  'Client-focused communication with 1–2 business day response target',
+  'Committed to quality, safety, and regulatory compliance',
+];
+
+const divisionFaqs = [
+  {
+    q: `Is the ${b.title} division currently operating?`,
+    a: `The ${b.title} division is currently under development as part of GEE & SONS INVESTMENT LIMITED's phased growth roadmap. We are not yet accepting operational bookings, but you can submit a quotation request or register your interest for updates when services become available.`,
+  },
+  {
+    q: `How do I request a quotation for ${b.title}?`,
+    a: `Use the Request a Quotation button on this page or fill in the Quick Enquiry form below. Select "${b.title}" as your preferred division, describe your requirement, and attach any relevant documents. Our team responds within 1–2 business days.`,
+  },
+  {
+    q: `What areas will ${b.title} serve initially?`,
+    a: b.marketFocus || 'Port Moresby and the National Capital District initially, with planned expansion into provincial markets across Papua New Guinea.',
+  },
+  {
+    q: `Can suppliers or partners register interest for this division?`,
+    a: `Yes. Visit the Suppliers & Partnerships page or include your organisation details in your enquiry so our procurement team can retain your information for future opportunities.`,
+  },
+];
+
+// Reliable image chain — uses division's own image, with working project fallbacks
+const primaryImg = b.image || '/images/hero-2.jpg';
+const secondaryImg = b.image || '/images/hero-3.jpeg';
 ---
 
 <Layout title={b.title} description={b.summary}>
 
+  <!-- 1. REUSABLE PAGE HERO (Unified Background across all 8 division pages) -->
   <PageHero
     title={b.title}
-    eyebrow={statusLabel}
+    eyebrow={`Business Division · ${statusLabel}`}
     description={b.summary}
     breadcrumb={b.title}
-    image={b.image || '/images/hero-2.jpg'}
-    fallbackImage="/images/hero-1.jpg"
+    image="/images/hero-2.jpg"
+    fallbackImage="/images/about-hero.jpg"
   />
 
-  <!-- MAIN CONTENT -->
-  <section class="bg-brand-white py-16">
+  <!-- ==========================================
+       2. MAIN 3-COLUMN SERVICE LAYOUT (Template Page 1)
+       ========================================== -->
+  <section class="bg-brand-white py-16 lg:py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
-        <!-- Left column: rich content from markdown -->
-        <div class="lg:col-span-2">
-          <div class="prose prose-slate max-w-none prose-headings:text-brand-dark prose-p:text-brand-text prose-strong:text-brand-dark">
+        <!-- LEFT / MAIN COLUMN (8 cols) -->
+        <div class="lg:col-span-8">
+
+          <!-- Large Rounded Hero Image (Matches template airplane/port photo) -->
+          <div class="relative rounded-2xl overflow-hidden shadow-lg mb-8 h-[300px] sm:h-[400px]">
+            <img
+              src={primaryImg}
+              alt={b.title}
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null;this.src='/images/hero-1.jpg';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/75 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <span class="inline-block text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-accent bg-brand-dark/80 px-3 py-1 rounded-full mb-2">
+                  {statusLabel}
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  {b.title} — Papua New Guinea
+                </h2>
+              </div>
+              <a
+                href="/quotation"
+                class="bg-brand-accent hover:bg-orange-600 text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors shadow-lg shrink-0"
+              >
+                Request a Quotation ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Rich Markdown Content from Content Collection -->
+          <div class="prose prose-slate max-w-none prose-headings:text-brand-dark prose-p:text-brand-text prose-strong:text-brand-dark prose-a:text-brand-accent mb-10">
             <Content />
           </div>
 
+          <!-- Planned Products & Services Grid -->
           {b.services.length > 0 && (
-            <div class="mt-12">
-              <h2 class="text-2xl font-extrabold text-brand-dark mb-6">Planned Products &amp; Services</h2>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="mb-12">
+              <div class="flex items-center gap-2.5 mb-5">
+                <span class="w-8 h-1 bg-brand-accent rounded-full"></span>
+                <h2 class="text-2xl font-extrabold text-brand-dark">Planned Products &amp; Services</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {b.services.map((service) => (
-                  <div class="flex items-start gap-3 bg-brand-light rounded-lg p-4">
-                    <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                    </svg>
-                    <span class="text-sm text-brand-dark font-medium">{service}</span>
+                  <div class="flex items-start gap-3 bg-brand-light rounded-xl p-4 border border-gray-200/70 hover:border-brand-accent/40 transition-colors">
+                    <span class="w-6 h-6 rounded-full bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0 mt-0.5">
+                      <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span class="text-sm text-brand-dark font-semibold">{service}</span>
                   </div>
                 ))}
               </div>
             </div>
           )}
 
-          {b.deliveryApproach && (
-            <div class="mt-12 bg-brand-light border-l-4 border-brand-accent rounded-r-lg p-6">
-              <h2 class="text-xl font-extrabold text-brand-dark mb-3">Service Delivery Approach</h2>
-              <p class="text-brand-text leading-relaxed">{b.deliveryApproach}</p>
+          <!-- WHY CHOOSE OUR SERVICES (Template Page 1 bottom) -->
+          <div class="mb-12 bg-brand-light rounded-2xl p-6 sm:p-8">
+            <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">Why Choose GEE &amp; SONS</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark mb-3">
+              Why Choose Our {b.title} Services
+            </h2>
+            <p class="text-sm text-brand-text leading-relaxed mb-6">
+              {b.deliveryApproach || 'Our planned service delivery focuses on reliability, clear communication, and structured governance tailored to the Papua New Guinea market.'}
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {divisionWhyPoints.map((point) => (
+                <div class="flex items-start gap-2.5 bg-brand-white rounded-lg p-3.5 shadow-sm">
+                  <span class="text-brand-accent font-extrabold text-sm mt-0.5">✓</span>
+                  <span class="text-xs sm:text-sm text-brand-dark font-medium leading-relaxed">{point}</span>
+                </div>
+              ))}
             </div>
-          )}
+          </div>
 
-          {b.capabilities.length > 0 && (
-            <div class="mt-12">
-              <h2 class="text-2xl font-extrabold text-brand-dark mb-6">Planned Capabilities</h2>
-              <ul class="space-y-3">
-                {b.capabilities.map((cap) => (
-                  <li class="flex items-start gap-3">
-                    <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span class="text-brand-text">{cap}</span>
-                  </li>
-                ))}
-              </ul>
+          <!-- OVERLAPPING ROUNDED IMAGE DUO (Original Restored) -->
+          <div class="mb-12">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div class="relative rounded-2xl overflow-hidden h-56 sm:h-64 shadow-md group bg-brand-dark">
+                <img
+                  src={secondaryImg}
+                  alt={`${b.title} operations focus`}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='/images/hero-2.jpg';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-accent">Port Moresby Focus</span>
+                  <p class="text-sm font-bold text-white mt-0.5">Local coordination &amp; delivery readiness</p>
+                </div>
+              </div>
+
+              <div class="relative rounded-2xl overflow-hidden h-56 sm:h-64 shadow-md group sm:-translate-x-3 sm:-translate-y-2 bg-brand-dark">
+                <img
+                  src="/images/capability-feature.jpeg"
+                  alt={`${b.title} capability planning`}
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.onerror=null;this.src='/images/hero-3.jpeg';"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4">
+                  <span class="text-[10px] font-extrabold uppercase tracking-widest text-brand-accent">National Growth Plan</span>
+                  <p class="text-sm font-bold text-white mt-0.5">Provincial &amp; enterprise expansion roadmap</p>
+                </div>
+              </div>
             </div>
-          )}
+          </div>
+
+          <!-- PLANNED CAPABILITIES & TARGET CUSTOMERS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
+            {b.capabilities.length > 0 && (
+              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent">
+                <h3 class="text-lg font-extrabold text-brand-dark mb-4">Planned Capabilities</h3>
+                <ul class="space-y-3">
+                  {b.capabilities.map((cap) => (
+                    <li class="flex items-start gap-2.5 text-sm text-brand-text">
+                      <svg class="h-5 w-5 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <span>{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {b.targetCustomers.length > 0 && (
+              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent">
+                <h3 class="text-lg font-extrabold text-brand-dark mb-4">Target Customers</h3>
+                <ul class="space-y-3">
+                  {b.targetCustomers.map((tc) => (
+                    <li class="flex items-start gap-2.5 text-sm text-brand-text">
+                      <span class="text-brand-accent font-bold mt-0.5">•</span>
+                      <span>{tc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <!-- FAQ + APPOINTMENT FORM (Template Page 2 bottom) -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
+
+            <!-- FAQ Accordion (7 cols) -->
+            <div class="xl:col-span-7">
+              <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">FAQ</span>
+              <h2 class="mt-2 text-2xl font-extrabold text-brand-dark mb-5">
+                Frequently Asked Questions
+              </h2>
+              <div class="space-y-3">
+                {divisionFaqs.map((faq, idx) => (
+                  <details
+                    class="group bg-brand-light rounded-xl border border-gray-200 p-5 open:border-brand-accent transition-colors"
+                    open={idx === 0}
+                  >
+                    <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-brand-dark text-sm sm:text-base">
+                      <span>{faq.q}</span>
+                      <span class="text-brand-accent text-xl font-light group-open:rotate-45 transition-transform">+</span>
+                    </summary>
+                    <p class="mt-3 text-sm text-brand-text leading-relaxed">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+
+            <!-- Make An Appointment Form (5 cols) -->
+            <div class="xl:col-span-5">
+              <div class="bg-brand-dark text-white rounded-2xl p-7 shadow-xl">
+                <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">Quick Enquiry</span>
+                <h2 class="mt-1.5 text-2xl font-extrabold text-white">Make An Appointment</h2>
+                <p class="mt-2 text-xs text-gray-300">
+                  Send a quick requirement for {b.title} and our team will respond.
+                </p>
+
+                <form action={FORMSPREE_ID} method="POST" class="mt-5 space-y-3.5">
+                  <input type="hidden" name="_form_type" value="division_appointment" />
+                  <input type="hidden" name="_subject" value={`${b.title} Enquiry — GEE & SONS`} />
+                  <input type="hidden" name="division" value={b.title} />
+                  <div class="hidden"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Your Name *</label>
+                    <input type="text" name="name" required placeholder="Full name" class="w-full px-3.5 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Your Email *</label>
+                    <input type="email" name="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="+675 XXXX XXXX" class="w-full px-3.5 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Total Unit / Quantity</label>
+                    <input type="text" name="quantity" placeholder="e.g., 1 project, 10 units, general enquiry" class="w-full px-3.5 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none" />
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-semibold text-gray-300 mb-1">Requirement Details *</label>
+                    <textarea name="message" required rows="3" placeholder="Describe your requirement..." class="w-full px-3.5 py-2.5 rounded-lg bg-brand-surface border border-white/10 text-white text-sm focus:border-brand-accent outline-none resize-y"></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full bg-brand-accent hover:bg-orange-600 text-white font-bold py-3 rounded-full transition-colors inline-flex items-center justify-center gap-2 text-sm"
+                  >
+                    Book An Appointment ↗
+                  </button>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
         </div>
 
-        <!-- Right column: sidebar -->
-        <aside class="space-y-6">
+        <!-- RIGHT SIDEBAR (4 cols — Matches template sidebar) -->
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
 
-          {b.marketFocus && (
-            <div class="bg-brand-light rounded-lg p-6">
-              <h3 class="text-sm font-bold text-brand-dark uppercase tracking-wider mb-3">Market Focus</h3>
-              <p class="text-sm text-brand-text leading-relaxed">{b.marketFocus}</p>
-            </div>
-          )}
+          <!-- Contact Info Card -->
+          <div class="bg-brand-dark text-white rounded-2xl p-6 shadow-md">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-accent mb-4">
+              Contact Info
+            </h3>
+            <ul class="space-y-3.5 text-sm">
+              <li class="flex items-start gap-3">
+                <svg class="h-4 w-4 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span class="text-gray-200">Gerehu Stage 2, Port Moresby, NCD</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="h-4 w-4 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <a href="tel:+67573435622" class="text-gray-200 hover:text-brand-accent transition-colors">+675 7343 5622</a>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="h-4 w-4 text-brand-accent mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <a href="mailto:geeandsons@gmail.com" class="text-gray-200 hover:text-brand-accent transition-colors break-all">geeandsons@gmail.com</a>
+              </li>
+            </ul>
+          </div>
 
-          {b.targetCustomers.length > 0 && (
-            <div class="bg-brand-light rounded-lg p-6">
-              <h3 class="text-sm font-bold text-brand-dark uppercase tracking-wider mb-3">Target Customers</h3>
-              <ul class="space-y-2">
-                {b.targetCustomers.map((tc) => (
-                  <li class="text-sm text-brand-text flex items-start gap-2">
-                    <span class="text-brand-accent font-bold">•</span>
-                    {tc}
+          <!-- Service Navigator (All 8 Divisions) -->
+          <div class="bg-brand-light rounded-2xl p-6 border border-gray-200/80">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-dark mb-3">
+              Our Services
+            </h3>
+            <ul class="space-y-1.5">
+              {allBusinesses.map((item) => {
+                const isCurrent = item.id === business.id;
+                return (
+                  <li>
+                    <a
+                      href={`/businesses/${item.id}`}
+                      class:list={[
+                        'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-colors',
+                        isCurrent
+                          ? 'bg-brand-accent text-white shadow-sm'
+                          : 'bg-brand-white text-brand-dark hover:bg-brand-accent/10 hover:text-brand-accent',
+                      ]}
+                    >
+                      <span>{item.data.title}</span>
+                      <span class="text-xs opacity-75">→</span>
+                    </a>
                   </li>
-                ))}
-              </ul>
-            </div>
-          )}
+                );
+              })}
+            </ul>
+          </div>
 
-          <!-- CTA box -->
-          <div class="bg-brand-dark text-brand-white rounded-lg p-6">
-            <h3 class="text-lg font-bold text-brand-white mb-2">Interested in this division?</h3>
-            <p class="text-sm text-gray-300 mb-5">
-              Register your interest or submit a quotation request. Our team will respond to discuss your requirements.
-            </p>
+          <!-- Brochures Card (Two Separate Brand-Colored Buttons) -->
+          <div class="bg-brand-light rounded-2xl p-6 border border-gray-200/80">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-brand-dark mb-4">
+              Brochures
+            </h3>
             <div class="space-y-3">
-              <a href="/quotation" class="block text-center bg-brand-accent hover:bg-orange-600 text-brand-white font-bold text-sm px-4 py-2.5 rounded-md transition-colors">
+              <a
+                href="/company-profile"
+                class="group flex items-center justify-between bg-brand-dark hover:bg-brand-surface text-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all"
+              >
+                <div>
+                  <div class="text-sm font-extrabold text-white">Company Profile</div>
+                  <div class="text-xs text-gray-300 mt-0.5">Download / Print Doc</div>
+                </div>
+                <span class="w-9 h-9 rounded-lg bg-white/10 group-hover:bg-brand-accent text-white flex items-center justify-center transition-colors shrink-0">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 4v12m0 0l-4-4m4 4l4-4M4 20h16" />
+                  </svg>
+                </span>
+              </a>
+
+              <a
+                href="/quotation"
+                class="group flex items-center justify-between bg-brand-accent hover:bg-orange-600 text-white rounded-xl p-4 shadow-md hover:shadow-lg transition-all"
+              >
+                <div>
+                  <div class="text-sm font-extrabold text-white">Request a Quotation</div>
+                  <div class="text-xs text-orange-100 mt-0.5">Fast online intake</div>
+                </div>
+                <span class="w-9 h-9 rounded-lg bg-white/15 group-hover:bg-brand-dark text-white flex items-center justify-center transition-colors shrink-0">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H7M17 7v10" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Division CTA Box -->
+          <div class="bg-brand-surface text-white rounded-2xl p-6 border-l-4 border-brand-accent">
+            <h3 class="text-lg font-extrabold text-white">Interested in {b.title}?</h3>
+            <p class="mt-1.5 text-xs text-gray-300 leading-relaxed">
+              Register your interest or submit a quotation request. Our team responds within 1–2 business days.
+            </p>
+            <div class="mt-4 space-y-2.5">
+              <a
+                href="/quotation"
+                class="block text-center bg-brand-accent hover:bg-orange-600 text-white font-bold text-sm px-4 py-2.5 rounded-full transition-colors"
+              >
                 Request a Quotation
               </a>
-              <a href="/contact" class="block text-center border-2 border-gray-500 hover:border-brand-accent hover:text-brand-accent text-brand-white font-bold text-sm px-4 py-2.5 rounded-md transition-colors">
+              <a
+                href="/contact"
+                class="block text-center border border-white/25 hover:border-brand-accent hover:text-brand-accent text-white font-bold text-sm px-4 py-2.5 rounded-full transition-colors"
+              >
                 Contact Us
               </a>
             </div>
           </div>
 
         </aside>
+
       </div>
     </div>
   </section>
