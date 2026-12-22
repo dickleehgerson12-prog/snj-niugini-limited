@@ -16,11 +16,11 @@ const {
   breadcrumb,
   image = '/images/about-hero.jpg',
   fallbackImage = '/images/hero-1.jpg',
-  minHeight = 'min-h-[380px] sm:min-h-[440px]',
+  minHeight = 'min-h-[460px] sm:min-h-[520px]',
 } = Astro.props;
 ---
 
-<section class:list={['relative flex items-center overflow-hidden bg-brand-dark', minHeight]}>
+<section class:list={['relative flex items-end overflow-hidden bg-brand-dark -mt-[96px] md:-mt-[132px]', minHeight]}>
   <!-- Background Image -->
   <div class="absolute inset-0">
     <img
@@ -31,18 +31,18 @@ const {
     />
     <!-- Balanced dark navy gradient scrim -->
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/70 to-brand-dark/30"></div>
-    <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
   </div>
 
-  <!-- Content aligned to 1560px navbar width -->
-  <div class="relative z-10 w-full max-w-[1560px] mx-auto px-6 lg:px-10 py-14 sm:py-16">
+  <!-- Content aligned to 1560px navbar width with top clearance for header -->
+  <div class="relative z-10 w-full max-w-[1560px] mx-auto px-6 lg:px-10 pt-40 md:pt-48 pb-14 sm:pb-16">
     <div class="flex items-center gap-5">
       <!-- Left Vertical Orange Bar -->
-      <div class="w-1.5 h-20 sm:h-24 bg-brand-accent rounded-full shrink-0 shadow-lg shadow-brand-accent/40"></div>
+      <div class="w-1.5 h-24 sm:h-28 bg-brand-accent rounded-full shrink-0 shadow-lg shadow-brand-accent/40"></div>
 
       <div class="max-w-3xl">
         {eyebrow && (
-          <span class="block text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em] mb-2">
+          <span class="block text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em] mb-2.5">
             {eyebrow}
           </span>
         )}
@@ -52,14 +52,14 @@ const {
         </h1>
 
         <!-- Breadcrumb: Home → Current Page -->
-        <nav class="mt-4 flex items-center gap-2 text-sm sm:text-base font-semibold" aria-label="Breadcrumb">
+        <nav class="mt-5 flex items-center gap-2.5 text-sm sm:text-base font-semibold" aria-label="Breadcrumb">
           <a href="/" class="text-brand-accent hover:text-orange-400 transition-colors">Home</a>
           <span class="text-white/70">→</span>
           <span class="text-white">{breadcrumb}</span>
         </nav>
 
         {description && (
-          <p class="mt-4 text-sm sm:text-base text-gray-200 leading-relaxed max-w-2xl">
+          <p class="mt-8 sm:mt-10 text-sm sm:text-base lg:text-lg text-gray-200 leading-relaxed max-w-2xl">
             {description}
           </p>
         )}
