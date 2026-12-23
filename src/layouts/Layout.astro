@@ -14,6 +14,7 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/';
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(image, Astro.site);
 
@@ -102,16 +103,79 @@ const navLinks = [
   </head>
   <body class="bg-brand-white text-brand-text font-sans antialiased flex flex-col min-h-screen">
 
+    <!-- TOP SCROLL / READING PROGRESS INDICATOR -->
+    <div
+      id="scroll-progress-bar"
+      class="fixed top-0 left-0 h-[3px] w-0 bg-brand-accent z-[100] pointer-events-none transition-[width] duration-75 ease-out shadow-[0_0_8px_rgba(255,94,20,0.7)]"
+      aria-hidden="true"
+    ></div>
+
+    <!-- RIGHT-SIDE CIRCULAR READING PROGRESS RING -->
+    <button
+      id="ring-progress-btn"
+      type="button"
+      aria-label="Scroll progress — click to return to top"
+      title="Back to top"
+      class="fixed right-4 sm:right-6 bottom-24 sm:bottom-28 z-[90] w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-brand-dark/90 backdrop-blur-md border border-white/15 shadow-xl flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none scale-90 hover:bg-brand-accent group"
+    >
+      <!-- SVG Progress Ring -->
+      <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 56 56">
+        <!-- Track Ring -->
+        <circle
+          cx="28"
+          cy="28"
+          r="23"
+          fill="none"
+          stroke="rgba(255,255,255,0.18)"
+          stroke-width="3.5"
+        />
+        <!-- Progress Ring -->
+        <circle
+          id="ring-progress-circle"
+          cx="28"
+          cy="28"
+          r="23"
+          fill="none"
+          stroke="#FF5E14"
+          stroke-width="3.5"
+          stroke-linecap="round"
+          stroke-dasharray="144.51"
+          stroke-dashoffset="144.51"
+          class="transition-[stroke-dashoffset] duration-150 ease-out group-hover:stroke-white"
+        />
+      </svg>
+
+      <!-- Center Arrow Up -->
+      <span class="relative z-10 flex flex-col items-center justify-center text-white leading-none">
+        <svg class="h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:-translate-y-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 15l-6-6-6 6" />
+        </svg>
+      </span>
+    </button>
+
     <!-- ==========================================
          TRANSLUCENT UTILITY BAR + FLOATING PILL NAVBAR
          ========================================== -->
     <header
       id="site-header"
-      class="sticky top-0 z-50 bg-gradient-to-b from-brand-dark/55 via-brand-dark/25 to-transparent backdrop-blur-[2px] transition-all duration-300 ease-out"
+      data-header-theme={isHome ? 'home' : 'inner'}
+      class:list={[
+        'sticky top-0 z-50 transition-all duration-300 ease-out',
+        isHome
+          ? 'bg-gradient-to-b from-brand-dark/55 via-brand-dark/25 to-transparent backdrop-blur-[2px]'
+          : 'bg-transparent',
+      ]}
     >
 
       <!-- TOP UTILITY BAR (Translucent Glass) -->
-      <div class="bg-brand-dark/35 backdrop-blur-md border-b border-white/10 text-gray-200 text-[13px] hidden md:block">
+      <div
+        class:list={[
+          'text-[13px] hidden md:block border-b',
+          isHome
+            ? 'bg-brand-dark/35 backdrop-blur-md border-white/10 text-gray-200'
+            : 'bg-brand-dark/80 backdrop-blur-md border-white/10 text-gray-200',
+        ]}
+      >
       <div class="max-w-[1560px] mx-auto px-6 lg:px-10 py-2.5 flex justify-between items-center">
         <div class="flex items-center gap-8">
           <a href="tel:+67573435622" class="flex items-center gap-2 hover:text-brand-accent transition-colors">
@@ -176,21 +240,31 @@ const navLinks = [
 
       <!-- FLOATING PILL NAVBAR (Translucent Glass) -->
       <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-3">
-        <div class="bg-brand-dark/45 backdrop-blur-md border border-white/15 rounded-full px-6 sm:px-8 lg:px-10 h-16 sm:h-20 flex justify-between items-center shadow-xl">
+        <div
+          class:list={[
+            'rounded-full px-6 sm:px-8 lg:px-10 h-16 sm:h-20 flex justify-between items-center shadow-xl border transition-colors',
+            isHome
+              ? 'bg-brand-dark/45 backdrop-blur-md border-white/15'
+              : 'bg-white/95 backdrop-blur-md border-gray-200/80',
+          ]}
+        >
 
           <!-- LOGO + Stacked Wordmark -->
           <a href="/" class="flex items-center gap-2.5 shrink-0 leading-none select-none" aria-label="S&J NIUGINI LIMITED — Home">
             <img
               src="/images/brands/snjniugini-logo.jpeg"
               alt=""
-              class="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white object-contain shrink-0"
+              class="h-12 w-12 sm:h-14 sm:w-14 rounded-full bg-white object-contain shrink-0"
               loading="eager"
             />
             <span class="flex flex-col">
-              <span class="text-white font-extrabold text-[22px] sm:text-[26px] tracking-[-0.02em] leading-none">
+              <span class:list={[
+                'font-extrabold text-[22px] sm:text-[26px] tracking-[-0.02em] leading-none',
+                isHome ? 'text-white' : 'text-brand-dark',
+              ]}>
                 S&amp;J NIUGINI
               </span>
-              <span class="text-brand-accent font-bold text-[9px] sm:text-[10px] tracking-[0.28em] uppercase mt-1 leading-none">
+              <span class="text-brand-accent font-bold text-[11px] sm:text-[12px] tracking-[0.22em] uppercase mt-1 leading-none">
                 LIMITED
               </span>
             </span>
@@ -206,8 +280,12 @@ const navLinks = [
                   class:list={[
                     'px-4 xl:px-5 py-2.5 text-[15px] xl:text-base font-bold rounded-full transition-colors whitespace-nowrap',
                     isActive
-                      ? 'text-brand-accent bg-white/[0.06]'
-                      : 'text-gray-100 hover:text-brand-accent hover:bg-white/[0.06]',
+                      ? isHome
+                        ? 'text-brand-accent bg-white/[0.06]'
+                        : 'text-brand-accent bg-brand-accent/10'
+                      : isHome
+                        ? 'text-gray-100 hover:text-brand-accent hover:bg-white/[0.06]'
+                        : 'text-brand-dark hover:text-brand-accent hover:bg-brand-accent/10',
                   ]}
                 >
                   {link.label}
@@ -231,7 +309,12 @@ const navLinks = [
             <button
               id="mobile-menu-btn"
               type="button"
-              class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-full text-gray-200 hover:text-brand-accent hover:bg-white/10 focus:outline-none"
+              class:list={[
+                'lg:hidden inline-flex items-center justify-center p-2.5 rounded-full hover:text-brand-accent focus:outline-none',
+                isHome
+                  ? 'text-gray-200 hover:text-brand-accent hover:bg-white/10'
+                  : 'text-brand-dark hover:text-brand-accent hover:bg-gray-100',
+              ]}
               aria-label="Toggle navigation menu"
               aria-expanded="false"
             >
@@ -246,7 +329,13 @@ const navLinks = [
         </div>
 
         <!-- MOBILE MENU -->
-        <div id="mobile-menu" class="hidden lg:hidden mt-3 bg-brand-dark/85 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl">
+        <div
+          id="mobile-menu"
+          class:list={[
+            'hidden lg:hidden mt-3 backdrop-blur-xl border rounded-2xl p-4 shadow-2xl',
+            isHome ? 'bg-brand-dark/85 border-white/15' : 'bg-white/95 border-gray-200',
+          ]}
+        >
           <nav class="flex flex-col gap-1.5" aria-label="Mobile navigation">
             {navLinks.map((link) => {
               const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
@@ -256,8 +345,12 @@ const navLinks = [
                   class:list={[
                     'px-4 py-3 text-base font-bold rounded-xl transition-colors',
                     isActive
-                      ? 'text-brand-accent bg-white/10'
-                      : 'text-gray-200 hover:text-brand-accent hover:bg-white/10',
+                      ? isHome
+                        ? 'text-brand-accent bg-white/10'
+                        : 'text-brand-accent bg-brand-accent/10'
+                      : isHome
+                        ? 'text-gray-200 hover:text-brand-accent hover:bg-white/10'
+                        : 'text-brand-dark hover:text-brand-accent hover:bg-brand-accent/10',
                   ]}
                 >
                   {link.label}
@@ -296,10 +389,10 @@ const navLinks = [
         <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/95 via-brand-dark/90 to-[#050A14]"></div>
       </div>
 
-      <div class="relative z-10 max-w-[1560px] mx-auto px-6 lg:px-10 pt-16 pb-10">
+      <div class="relative z-10 max-w-[1560px] mx-auto px-6 lg:px-10 pt-16 pb-0">
 
         <!-- 1. NEWSLETTER STRIP (Top) -->
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-12 border-b border-white/10">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 pb-12 border-b border-white/10 reveal">
           <div>
             <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">Stay Informed</span>
             <h2 class="mt-1.5 text-3xl sm:text-4xl font-extrabold text-white leading-tight">
@@ -345,14 +438,14 @@ const navLinks = [
                 <img
                   src="/images/brands/snjniugini-logo.jpeg"
                   alt=""
-                  class="h-12 w-12 rounded-full bg-white object-contain shrink-0"
+                  class="h-14 w-14 sm:h-16 sm:w-16 rounded-full bg-white object-contain shrink-0"
                   loading="lazy"
                 />
                 <span class="flex flex-col leading-none">
                   <span class="text-white font-extrabold text-2xl sm:text-[28px] tracking-[-0.02em] leading-none">
                     S&amp;J NIUGINI
                   </span>
-                  <span class="text-brand-accent font-bold text-[10px] sm:text-[11px] tracking-[0.28em] uppercase mt-1.5 leading-none">
+                  <span class="text-brand-accent font-bold text-[12px] sm:text-[13px] tracking-[0.22em] uppercase mt-1.5 leading-none">
                     LIMITED
                   </span>
                 </span>
@@ -463,18 +556,33 @@ const navLinks = [
           </div>
         </div>
 
-        <!-- 3. BOTTOM COPYRIGHT BAR (Outside Card) -->
-        <div class="mt-8 pt-2 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
-          <p>
-            Copyright &copy; {new Date().getFullYear()}{' '}
-            <span class="text-brand-accent font-bold">S&amp;J NIUGINI LIMITED</span>.
-            All Rights Reserved.
-          </p>
-          <div class="flex items-center gap-4">
-            <a href="/privacy" class="hover:text-brand-accent transition-colors">Privacy Policy</a>
-            <span class="text-white/20">|</span>
-            <a href="/terms" class="hover:text-brand-accent transition-colors">Terms &amp; Condition</a>
+        <!-- 3. ORANGE COPYRIGHT & SCROLL-TO-TOP BAR -->
+        <div class="mt-10 bg-brand-accent text-white rounded-t-2xl px-6 sm:px-10 py-5 relative">
+          <div class="max-w-[1560px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-sm font-medium">
+            <p>
+              Copyright &copy; {new Date().getFullYear()}{' '}
+              <span class="font-extrabold">S&amp;J Niugini Limited</span>{' '}
+              All Rights Reserved.
+            </p>
+
+            <div class="flex items-center gap-3 sm:gap-4 font-semibold">
+              <a href="/privacy" class="hover:underline transition-all">Privacy Policy</a>
+              <span class="w-px h-4 bg-white/50"></span>
+              <a href="/terms" class="hover:underline transition-all">Terms &amp; Condition</a>
+            </div>
           </div>
+
+          <!-- Floating White Scroll-to-Top Button -->
+          <button
+            id="scroll-to-top-btn"
+            type="button"
+            aria-label="Scroll back to top"
+            class="absolute -top-5 right-6 sm:right-10 w-11 h-11 rounded-full bg-white text-brand-dark hover:bg-brand-dark hover:text-white shadow-xl border border-gray-200 flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none scale-90"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M18 15l-6-6-6 6" />
+            </svg>
+          </button>
         </div>
 
       </div>
@@ -528,6 +636,111 @@ const navLinks = [
         iconClose?.classList.toggle('hidden');
         btn.setAttribute('aria-expanded', String(!isOpen));
       });
+
+      // ==========================================
+      // SCROLL REVEAL (IntersectionObserver)
+      // ==========================================
+      (function initReveal() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const elements = document.querySelectorAll<HTMLElement>(
+          '.reveal, .reveal-left, .reveal-right'
+        );
+
+        if (reduced || !('IntersectionObserver' in window)) {
+          elements.forEach((el) => el.classList.add('reveal-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                el.classList.add('reveal-visible');
+                observer.unobserve(el);
+              }
+            });
+          },
+          {
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0.12,
+          }
+        );
+
+        elements.forEach((el) => observer.observe(el));
+      })();
+
+      // ==========================================
+      // SCROLL PROGRESS INDICATOR (Top Bar + Right Ring) + SCROLL-TO-TOP
+      // ==========================================
+      (function initScrollProgress() {
+        const progressBar = document.getElementById('scroll-progress-bar');
+        const ringBtn = document.getElementById('ring-progress-btn');
+        const ringCircle = document.getElementById('ring-progress-circle') as SVGCircleElement | null;
+        const topBtn = document.getElementById('scroll-to-top-btn');
+
+        const CIRCUMFERENCE = 2 * Math.PI * 23;
+        let ticking = false;
+
+        function updateProgress() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight =
+            document.documentElement.scrollHeight - window.innerHeight;
+          const progress = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
+          const percent = Math.round(progress * 100);
+
+          if (progressBar) {
+            progressBar.style.width = `${percent}%`;
+          }
+
+          if (ringCircle) {
+            const offset = CIRCUMFERENCE * (1 - progress);
+            ringCircle.style.strokeDashoffset = `${offset}`;
+          }
+
+          if (ringBtn) {
+            if (scrollTop > 180) {
+              ringBtn.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+              ringBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+            } else {
+              ringBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+              ringBtn.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+            }
+          }
+
+          if (topBtn) {
+            if (scrollTop > 320) {
+              topBtn.classList.add('opacity-100', 'pointer-events-auto', 'scale-100');
+              topBtn.classList.remove('opacity-0', 'pointer-events-none', 'scale-90');
+            } else {
+              topBtn.classList.add('opacity-0', 'pointer-events-none', 'scale-90');
+              topBtn.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+            }
+          }
+
+          ticking = false;
+        }
+
+        function scrollToTop() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (!ticking) {
+              window.requestAnimationFrame(updateProgress);
+              ticking = true;
+            }
+          },
+          { passive: true }
+        );
+
+        topBtn?.addEventListener('click', scrollToTop);
+        ringBtn?.addEventListener('click', scrollToTop);
+
+        updateProgress();
+      })();
     </script>
   </body>
 </html>

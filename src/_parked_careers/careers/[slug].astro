@@ -8,7 +8,7 @@ const FORMSPREE_CAREERS = 'https://formspree.io/f/mrpkokvv';
 
 export async function getStaticPaths() {
   const jobs = await getCollection('careers');
-  return jobs.map((job) => ({
+  return jobs.map((job: CollectionEntry<'careers'>) => ({
     params: { slug: job.id },
     props: { job },
   }));

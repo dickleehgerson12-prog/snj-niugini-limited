@@ -24,15 +24,16 @@ const fmtDate = (d: Date) =>
   <section class="bg-brand-white py-16">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       {articles.length === 0 ? (
-        <div class="bg-brand-light rounded-lg p-8 text-center text-brand-text">
+        <div class="bg-brand-light rounded-lg p-8 text-center text-brand-text reveal">
           No news has been published yet. Please check back soon.
         </div>
       ) : (
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {articles.map((a) => (
+          {articles.map((a, idx) => (
             <a
               href={`/news/${a.id}`}
-              class="group bg-brand-light rounded-lg p-6 hover:shadow-lg transition-shadow border-t-4 border-brand-accent flex flex-col"
+              class="group bg-brand-light rounded-lg p-6 hover:shadow-lg transition-shadow border-t-4 border-brand-accent flex flex-col reveal"
+              style={`transition-delay:${Math.min(idx * 70, 420)}ms`}
             >
               <div class="flex items-center gap-2 mb-3">
                 <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded">

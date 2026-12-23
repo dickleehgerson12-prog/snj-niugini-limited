@@ -87,7 +87,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
         <div class="lg:col-span-8">
 
           <!-- Large Rounded Hero Image (Matches template airplane/port photo) -->
-          <div class="relative rounded-2xl overflow-hidden shadow-lg mb-8 h-[300px] sm:h-[400px]">
+          <div class="relative rounded-2xl overflow-hidden shadow-lg mb-8 h-[300px] sm:h-[400px] reveal">
             <img
               src={primaryImg}
               alt={b.title}
@@ -141,7 +141,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
           )}
 
           <!-- WHY CHOOSE OUR SERVICES (Template Page 1 bottom) -->
-          <div class="mb-12 bg-brand-light rounded-2xl p-6 sm:p-8">
+          <div class="mb-12 bg-brand-light rounded-2xl p-6 sm:p-8 reveal">
             <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">Why Choose S&amp;J NIUGINI</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-brand-dark mb-3">
               Why Choose Our {b.title} Services
@@ -160,7 +160,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
           </div>
 
           <!-- OVERLAPPING ROUNDED IMAGE DUO (Original Restored) -->
-          <div class="mb-12">
+          <div class="mb-12 reveal">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div class="relative rounded-2xl overflow-hidden h-56 sm:h-64 shadow-md group bg-brand-dark">
                 <img
@@ -195,7 +195,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
           <!-- PLANNED CAPABILITIES & TARGET CUSTOMERS -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-12">
             {b.capabilities.length > 0 && (
-              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent">
+              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent reveal-left">
                 <h3 class="text-lg font-extrabold text-brand-dark mb-4">Planned Capabilities</h3>
                 <ul class="space-y-3">
                   {b.capabilities.map((cap) => (
@@ -211,7 +211,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
             )}
 
             {b.targetCustomers.length > 0 && (
-              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent">
+              <div class="bg-brand-light rounded-2xl p-6 border-t-4 border-brand-accent reveal-right">
                 <h3 class="text-lg font-extrabold text-brand-dark mb-4">Target Customers</h3>
                 <ul class="space-y-3">
                   {b.targetCustomers.map((tc) => (
@@ -229,7 +229,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
           <div class="grid grid-cols-1 xl:grid-cols-12 gap-8">
 
             <!-- FAQ Accordion (7 cols) -->
-            <div class="xl:col-span-7">
+            <div class="xl:col-span-7 reveal-left">
               <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">FAQ</span>
               <h2 class="mt-2 text-2xl font-extrabold text-brand-dark mb-5">
                 Frequently Asked Questions
@@ -253,7 +253,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
             </div>
 
             <!-- Make An Appointment Form (5 cols) -->
-            <div class="xl:col-span-5">
+            <div class="xl:col-span-5 reveal-right">
               <div class="bg-brand-dark text-white rounded-2xl p-7 shadow-xl">
                 <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">Quick Enquiry</span>
                 <h2 class="mt-1.5 text-2xl font-extrabold text-white">Make An Appointment</h2>
@@ -307,7 +307,7 @@ const secondaryImg = b.image || '/images/hero-3.jpeg';
         </div>
 
         <!-- RIGHT SIDEBAR (4 cols — Matches template sidebar) -->
-        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
+        <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-28 reveal-right">
 
           <!-- Contact Info Card -->
           <div class="bg-brand-dark text-white rounded-2xl p-6 shadow-md">

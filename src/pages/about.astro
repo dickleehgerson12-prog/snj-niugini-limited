@@ -34,6 +34,7 @@ const advantages = [
   <PageHero
     title="About Us"
     eyebrow="Corporate Profile"
+    description="S&J NIUGINI LIMITED is a 100% Papua New Guinean owned and registered enterprise based in Port Moresby, committed to integrity, operational excellence, and sustainable national development."
     breadcrumb="About Us"
     image="/images/hero-1.jpg"
     fallbackImage="/images/hero-1.jpg"
@@ -42,7 +43,7 @@ const advantages = [
   <!-- ==========================================
        2. MODERN ANGLED BENTO STRIP (Template-inspired, Verified Facts Only)
        ========================================== -->
-  <section class="bg-brand-white py-14 sm:py-16">
+  <section class="bg-brand-white py-14 sm:py-16 reveal">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
@@ -131,7 +132,7 @@ const advantages = [
        ========================================== -->
   <section class="bg-brand-white">
     <!-- Top White Narrative Block -->
-    <div class="max-w-[1560px] mx-auto px-6 lg:px-10 pt-20 pb-16">
+    <div class="max-w-[1560px] mx-auto px-6 lg:px-10 pt-20 pb-16 reveal">
       <div class="max-w-5xl mx-auto text-center">
         <div class="mb-8">
           <SectionHeading
@@ -156,7 +157,7 @@ const advantages = [
     </div>
 
     <!-- Full-Width Dark Navy Company Details Band -->
-    <div class="bg-brand-dark text-white py-14 sm:py-16">
+    <div class="bg-brand-dark text-white py-14 sm:py-16 reveal">
       <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
 
         <!-- Top Row: Tagline + Status Pill -->
@@ -228,7 +229,7 @@ const advantages = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
 
         <!-- LEFT: 100% Donut Chart -->
-        <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="lg:col-span-5 flex flex-col items-center reveal-left">
           <div>
             <div class="relative w-56 h-56 sm:w-64 sm:h-64">
               <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
@@ -249,8 +250,11 @@ const advantages = [
 
         <!-- RIGHT: 3 Horizontal Shareholder Cards -->
         <div class="lg:col-span-7 space-y-5">
-          {shareholders.map((s) => (
-            <div class="bg-brand-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200/80 hover:shadow-md hover:border-brand-accent/40 transition-all flex items-center justify-between gap-5">
+          {shareholders.map((s, idx) => (
+            <div class:list={[
+              'bg-brand-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200/80 hover:shadow-md hover:border-brand-accent/40 transition-all flex items-center justify-between gap-5 reveal-right',
+              `reveal-delay-${idx + 1}`,
+            ]}>
 
               <div class="flex items-center gap-5 sm:gap-6">
                 <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 bg-brand-dark flex items-center justify-center relative border border-gray-200">
@@ -315,7 +319,7 @@ const advantages = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
         <!-- Our Mission Card -->
         <div
-          class="relative bg-[#101B30]/95 border border-brand-accent/30 p-8 sm:p-10 shadow-2xl transition-all duration-300 hover:border-brand-accent/60 hover:-translate-y-1 flex flex-col"
+          class="relative bg-[#101B30]/95 border border-brand-accent/30 p-8 sm:p-10 shadow-2xl transition-all duration-300 hover:border-brand-accent/60 hover:-translate-y-1 flex flex-col reveal-left"
           style="border-radius: 24px 84px 24px 24px;"
         >
           <div class="flex items-center gap-4 mb-6">
@@ -335,7 +339,7 @@ const advantages = [
 
         <!-- Our Vision Card -->
         <div
-          class="relative bg-[#101B30]/95 border border-brand-accent/30 p-8 sm:p-10 shadow-2xl transition-all duration-300 hover:border-brand-accent/60 hover:-translate-y-1 flex flex-col"
+          class="relative bg-[#101B30]/95 border border-brand-accent/30 p-8 sm:p-10 shadow-2xl transition-all duration-300 hover:border-brand-accent/60 hover:-translate-y-1 flex flex-col reveal-right"
           style="border-radius: 84px 24px 24px 24px;"
         >
           <div class="flex items-center gap-4 mb-6">
@@ -358,7 +362,7 @@ const advantages = [
   <!-- ==========================================
        6. CORE VALUES (Retained Radial Wheel on White Background)
        ========================================== -->
-  <section class="bg-brand-white py-24">
+  <section class="bg-brand-white py-24 reveal">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="mb-12">
         <SectionHeading
@@ -389,7 +393,7 @@ const advantages = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
         <!-- Left Column: Narrative -->
-        <div class="lg:col-span-4">
+        <div class="lg:col-span-4 reveal-left">
           <p class="mt-5 text-brand-text leading-relaxed text-sm sm:text-base">
             S&amp;J NIUGINI LIMITED operates under a formal corporate governance structure appropriate for a registered PNG limited liability company. The company is directed by its shareholders and managed in accordance with its constitutional documents and applicable Papua New Guinean legal requirements.
           </p>
@@ -415,7 +419,7 @@ const advantages = [
         </div>
 
         <!-- Right Column: Management Structure Diagram -->
-        <div class="lg:col-span-8">
+        <div class="lg:col-span-8 reveal-right">
           <div class="bg-brand-white rounded-2xl p-4 sm:p-6 shadow-md border border-gray-200/80">
             <div class="rounded-xl overflow-hidden bg-white flex items-center justify-center">
               <img
@@ -443,7 +447,7 @@ const advantages = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
         <!-- Market Coverage Card -->
-        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col reveal-left">
           <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
               <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -477,7 +481,7 @@ const advantages = [
         </div>
 
         <!-- Competitive Advantage Card -->
-        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col reveal-right">
           <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
               <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -510,7 +514,7 @@ const advantages = [
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- HSE & Compliance Card -->
-        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col reveal-left">
           <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
               <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -538,7 +542,7 @@ const advantages = [
         </div>
 
         <!-- CSR Card -->
-        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col reveal-right">
           <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
             <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
               <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -607,7 +611,7 @@ const advantages = [
         PARTNER WITH US
       </span>
     </div>
-    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
       <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-white">Let's work together.</h2>
       <p class="mt-4 text-gray-300">Reach out to discuss your requirements, explore partnership opportunities, or request a quotation.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">

@@ -23,15 +23,17 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
   <section class="bg-brand-white py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-        {businesses.map((b) => (
-          <DivisionCard
-            title={b.data.title}
-            summary={b.data.summary}
-            icon={b.data.icon}
-            slug={b.id}
-            image={b.data.image}
-            status={b.data.status}
-          />
+        {businesses.map((b, idx) => (
+          <div class="reveal" style={`transition-delay:${Math.min(idx * 70, 420)}ms`}>
+            <DivisionCard
+              title={b.data.title}
+              summary={b.data.summary}
+              icon={b.data.icon}
+              slug={b.id}
+              image={b.data.image}
+              status={b.data.status}
+            />
+          </div>
         ))}
       </div>
     </div>
@@ -42,7 +44,7 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
 
   <!-- CTA -->
   <section class="bg-brand-dark text-brand-white py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
       <h2 class="text-3xl font-extrabold text-brand-white">Have a requirement in one of our divisions?</h2>
       <p class="mt-4 text-gray-300">Submit a quotation request or register your interest and our team will respond.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
