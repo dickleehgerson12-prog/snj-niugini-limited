@@ -19,7 +19,7 @@ services:
   - "Materials supply"
   - "Equipment coordination"
   - "Project management"
-deliveryApproach: "GEE & SONS is developing a construction capability grounded in quality standards, health and safety compliance, and clear project reporting. We intend to work closely with clients, suppliers, and contractors to deliver reliable outcomes."
+deliveryApproach: "S&J NIUGINI is developing a construction capability grounded in quality standards, health and safety compliance, and clear project reporting. We intend to work closely with clients, suppliers, and contractors to deliver reliable outcomes."
 capabilities:
   - "Planned project management framework"
   - "Health, safety and quality controls"

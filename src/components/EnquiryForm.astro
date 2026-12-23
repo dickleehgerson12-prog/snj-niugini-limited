@@ -29,7 +29,7 @@ const divisions = [
 >
   <!-- Hidden field to identify which form type was submitted -->
   <input type="hidden" name="_form_type" value={formType} />
-  <input type="hidden" name="_subject" value={`Website ${formType} enquiry — GEE & SONS`} />
+  <input type="hidden" name="_subject" value={`Website ${formType} enquiry — S&J NIUGINI`} />
 
   <!-- Honeypot field for spam protection (bots fill this, humans don't) -->
   <div class="hidden" aria-hidden="true">
@@ -189,7 +189,7 @@ const divisions = [
       class="mt-1 h-4 w-4 rounded border-gray-300 text-brand-accent focus:ring-brand-accent"
     />
     <label for={`${formType}-consent`} class="text-xs text-brand-text leading-relaxed">
-      I consent to GEE &amp; SONS INVESTMENT LIMITED storing and using the information I have provided to respond to my enquiry, in accordance with the
+      I consent to S&amp;J NIUGINI LIMITED storing and using the information I have provided to respond to my enquiry, in accordance with the
       <a href="/privacy" class="text-brand-accent hover:underline font-semibold">Privacy Notice</a>.
     </label>
   </div>
@@ -239,12 +239,12 @@ const divisions = [
           (form as HTMLFormElement).reset();
         } else {
           const data = await response.json().catch(() => ({}));
-          statusEl.textContent = `✗ ${data.error || 'Something went wrong. Please try again or email us directly at geeandsons@gmail.com.'}`;
+          statusEl.textContent = `✗ ${data.error || 'Something went wrong. Please try again or email us directly at accounts@snjniugini.com.'}`;
           statusEl.className = 'rounded-md p-4 text-sm bg-red-50 text-red-800 border border-red-200';
           statusEl.classList.remove('hidden');
         }
       } catch (err) {
-        statusEl.textContent = '✗ Network error. Please check your connection and try again, or email geeandsons@gmail.com directly.';
+        statusEl.textContent = '✗ Network error. Please check your connection and try again, or email accounts@snjniugini.com directly.';
         statusEl.className = 'rounded-md p-4 text-sm bg-red-50 text-red-800 border border-red-200';
         statusEl.classList.remove('hidden');
       } finally {

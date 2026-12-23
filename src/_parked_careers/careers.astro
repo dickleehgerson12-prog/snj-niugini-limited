@@ -6,7 +6,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 import EnquiryForm from '../components/EnquiryForm.astro';
 
-const FORMSPREE_CAREERS = 'https://formspree.io/f/YOUR_FORM_ID';
+const FORMSPREE_CAREERS = 'https://formspree.io/f/mrpkokvv';
 
 const jobs = (await getCollection('careers'))
   .filter((j) => j.data.status === 'open')
@@ -16,7 +16,7 @@ const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-AU', { year: 'numeric', month: 'long', day: 'numeric' });
 ---
 
-<Layout title="Careers" description="Employment opportunities and expressions of interest at GEE & SONS INVESTMENT LIMITED.">
+<Layout title="Careers" description="Employment opportunities and expressions of interest at S&J NIUGINI LIMITED.">
 
   <PageHero
     title="Careers"

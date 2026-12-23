@@ -5,10 +5,10 @@ location: "Port Moresby, NCD"
 employmentType: "Expression of Interest"
 postedDate: 2026-12-16
 status: "open"
-summary: "GEE & SONS INVESTMENT LIMITED welcomes expressions of interest from skilled Papua New Guinean professionals across all business divisions."
+summary: "S&J NIUGINI LIMITED welcomes expressions of interest from skilled Papua New Guinean professionals across all business divisions."
 ---
 
-GEE & SONS INVESTMENT LIMITED is developing a diversified business portfolio across eight sectors. As our business divisions progress toward operational readiness, we welcome expressions of interest from skilled Papua New Guinean professionals who would like to be considered for future opportunities.
+S&J NIUGINI LIMITED is developing a diversified business portfolio across eight sectors. As our business divisions progress toward operational readiness, we welcome expressions of interest from skilled Papua New Guinean professionals who would like to be considered for future opportunities.
 
 ## Who Should Apply
 
@@ -31,4 +31,4 @@ All expressions of interest will be reviewed and retained for consideration as r
 
 ## Commitment to Equal Opportunity
 
-GEE & SONS INVESTMENT LIMITED is committed to fair and equitable recruitment practices. All expressions of interest will be treated confidentially and with respect.
+S&J NIUGINI LIMITED is committed to fair and equitable recruitment practices. All expressions of interest will be treated confidentially and with respect.

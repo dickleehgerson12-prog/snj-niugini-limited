@@ -9,7 +9,7 @@ export interface Props {
 
 const {
   title,
-  description = 'GEE & SONS INVESTMENT LIMITED — Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby.',
+  description = 'S&J NIUGINI LIMITED — Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby.',
   image = '/images/hero-2.jpg',
 } = Astro.props;
 
@@ -63,25 +63,25 @@ const navLinks = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title} | GEE &amp; SONS INVESTMENT LIMITED</title>
+    <title>{title} | S&amp;J NIUGINI LIMITED</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta property="og:title" content={`${title} | S&J NIUGINI LIMITED`} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta name="twitter:title" content={`${title} | S&J NIUGINI LIMITED`} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
-      "name": "GEE & SONS INVESTMENT LIMITED",
-      "url": "https://geeandsons.com.pg",
-      "logo": "https://geeandsons.com.pg/favicon.svg",
+      "name": "S&J NIUGINI LIMITED",
+      "url": "https://snjniugini.com",
+      "logo": "https://snjniugini.com/favicon.svg",
       "description": "100% Papua New Guinean owned diversified enterprise based in Port Moresby.",
       "address": {
         "@type": "PostalAddress",
@@ -94,7 +94,7 @@ const navLinks = [
         "@type": "ContactPoint",
         "telephone": "+675-7343-5622",
         "contactType": "customer service",
-        "email": "geeandsons@gmail.com",
+        "email": "accounts@snjniugini.com",
         "areaServed": "PG"
       },
       "sameAs": activeSocialUrls
@@ -120,11 +120,11 @@ const navLinks = [
             </svg>
             <span>+675 7343 5622</span>
           </a>
-          <a href="mailto:geeandsons@gmail.com" class="flex items-center gap-2 hover:text-brand-accent transition-colors">
+          <a href="mailto:accounts@snjniugini.com" class="flex items-center gap-2 hover:text-brand-accent transition-colors">
             <svg class="h-4 w-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
-            <span>geeandsons@gmail.com</span>
+            <span>accounts@snjniugini.com</span>
           </a>
           <span class="hidden xl:flex items-center gap-2">
             <svg class="h-4 w-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,15 +178,22 @@ const navLinks = [
       <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-3">
         <div class="bg-brand-dark/45 backdrop-blur-md border border-white/15 rounded-full px-6 sm:px-8 lg:px-10 h-16 sm:h-20 flex justify-between items-center shadow-xl">
 
-          <!-- LOGO -->
-          <a href="/" class="flex items-center gap-3.5 shrink-0" aria-label="GEE & SONS Investment Limited — Home">
-            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-brand-dark/80 border-2 border-brand-gold flex items-center justify-center shadow-inner">
-              <span class="text-brand-gold font-extrabold text-base sm:text-lg tracking-tight">G&amp;S</span>
-            </div>
-            <div class="hidden sm:block leading-tight">
-              <div class="text-brand-white font-extrabold text-lg sm:text-xl tracking-wide drop-shadow">GEE &amp; SONS</div>
-              <div class="text-brand-gold text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase drop-shadow">Investment Limited</div>
-            </div>
+          <!-- LOGO + Stacked Wordmark -->
+          <a href="/" class="flex items-center gap-2.5 shrink-0 leading-none select-none" aria-label="S&J NIUGINI LIMITED — Home">
+            <img
+              src="/images/brands/snjniugini-logo.jpeg"
+              alt=""
+              class="h-10 w-10 sm:h-12 sm:w-12 rounded-full bg-white object-contain shrink-0"
+              loading="eager"
+            />
+            <span class="flex flex-col">
+              <span class="text-white font-extrabold text-[22px] sm:text-[26px] tracking-[-0.02em] leading-none">
+                S&amp;J NIUGINI
+              </span>
+              <span class="text-brand-accent font-bold text-[9px] sm:text-[10px] tracking-[0.28em] uppercase mt-1 leading-none">
+                LIMITED
+              </span>
+            </span>
           </a>
 
           <!-- DESKTOP NAV (Larger font, like TransHub) -->
@@ -282,7 +289,7 @@ const navLinks = [
       <div class="absolute inset-0">
         <img
           src="/images/hero-2.jpg"
-          alt="GEE & SONS Footer Background"
+          alt="S&J NIUGINI Footer Background"
           class="w-full h-full object-cover object-center opacity-25"
           onerror="this.style.display='none'"
         />
@@ -301,12 +308,12 @@ const navLinks = [
           </div>
 
           <form
-            action="https://formspree.io/f/YOUR_FORM_ID"
+            action="https://formspree.io/f/mrpkokvv"
             method="POST"
             class="flex items-center w-full lg:w-[480px] bg-white/[0.06] border border-white/15 rounded-full p-1.5 backdrop-blur-md"
           >
             <input type="hidden" name="_form_type" value="newsletter" />
-            <input type="hidden" name="_subject" value="Newsletter Subscription — GEE & SONS" />
+            <input type="hidden" name="_subject" value="Newsletter Subscription — S&J NIUGINI" />
             <div class="hidden"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
 
             <input
@@ -334,14 +341,21 @@ const navLinks = [
 
             <!-- Column 1: Brand + Social (4 cols) -->
             <div class="lg:col-span-4">
-              <a href="/" class="flex items-center gap-3 mb-5" aria-label="GEE & SONS Home">
-                <div class="w-12 h-12 rounded-full bg-brand-dark border-2 border-brand-gold flex items-center justify-center">
-                  <span class="text-brand-gold font-extrabold text-base tracking-tight">G&amp;S</span>
-                </div>
-                <div class="leading-tight">
-                  <div class="text-white font-extrabold text-lg tracking-wide">GEE &amp; SONS</div>
-                  <div class="text-brand-gold text-[10px] font-semibold tracking-[0.2em] uppercase">Investment Limited</div>
-                </div>
+              <a href="/" class="flex items-center gap-3 mb-5 select-none" aria-label="S&J NIUGINI LIMITED — Home">
+                <img
+                  src="/images/brands/snjniugini-logo.jpeg"
+                  alt=""
+                  class="h-12 w-12 rounded-full bg-white object-contain shrink-0"
+                  loading="lazy"
+                />
+                <span class="flex flex-col leading-none">
+                  <span class="text-white font-extrabold text-2xl sm:text-[28px] tracking-[-0.02em] leading-none">
+                    S&amp;J NIUGINI
+                  </span>
+                  <span class="text-brand-accent font-bold text-[10px] sm:text-[11px] tracking-[0.28em] uppercase mt-1.5 leading-none">
+                    LIMITED
+                  </span>
+                </span>
               </a>
 
               <p class="text-sm text-gray-400 leading-relaxed max-w-xs">
@@ -453,7 +467,7 @@ const navLinks = [
         <div class="mt-8 pt-2 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
           <p>
             Copyright &copy; {new Date().getFullYear()}{' '}
-            <span class="text-brand-accent font-bold">GEE &amp; SONS INVESTMENT LIMITED</span>.
+            <span class="text-brand-accent font-bold">S&amp;J NIUGINI LIMITED</span>.
             All Rights Reserved.
           </p>
           <div class="flex items-center gap-4">

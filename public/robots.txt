@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geeandsons.com.pg/sitemap-index.xml
+Sitemap: https://snjniugini.com/sitemap-index.xml

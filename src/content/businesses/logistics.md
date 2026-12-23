@@ -18,7 +18,7 @@ services:
   - "Procurement support"
   - "Courier services"
   - "Specialised project cargo coordination"
-deliveryApproach: "GEE & SONS is developing a coordinated logistics capability with a focus on reliability, clear communication, and cost-effective service delivery. Our approach emphasises traceable shipments, professional handling, and responsive client service."
+deliveryApproach: "S&J NIUGINI is developing a coordinated logistics capability with a focus on reliability, clear communication, and cost-effective service delivery. Our approach emphasises traceable shipments, professional handling, and responsive client service."
 capabilities:
   - "Coordination of multi-modal freight requirements"
   - "Support for project-based and irregular cargo needs"
@@ -27,6 +27,6 @@ capabilities:
 
 **About this division (under development)**
 
-The Logistics division is currently being developed as part of GEE & SONS INVESTMENT LIMITED's broader portfolio strategy. We are not yet accepting operational bookings. However, we welcome early enquiries from potential clients, suppliers, and partners who would like to register their interest for when services become available.
+The Logistics division is currently being developed as part of S&J NIUGINI LIMITED's broader portfolio strategy. We are not yet accepting operational bookings. However, we welcome early enquiries from potential clients, suppliers, and partners who would like to register their interest for when services become available.
 
 Our planning work focuses on building a reliable, locally responsive logistics offering tailored to the needs of Port Moresby businesses, government agencies, and project-based clients across Papua New Guinea.

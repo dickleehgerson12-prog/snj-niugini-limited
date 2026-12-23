@@ -1,12 +1,12 @@
 ---
-title: "GEE & SONS Investment Limited Launches Official Corporate Website"
+title: "S&J NIUGINI Investment Limited Launches Official Corporate Website"
 date: 2026-12-16
 category: "Milestone"
-excerpt: "GEE & SONS INVESTMENT LIMITED has launched its official corporate website, establishing a digital foundation for its diversified business portfolio."
+excerpt: "S&J NIUGINI LIMITED has launched its official corporate website, establishing a digital foundation for its diversified business portfolio."
 featured: true
 ---
 
-GEE & SONS INVESTMENT LIMITED is pleased to announce the launch of its official corporate website, marking an important step in the company's digital development and long-term growth strategy.
+S&J NIUGINI LIMITED is pleased to announce the launch of its official corporate website, marking an important step in the company's digital development and long-term growth strategy.
 
 The website serves as the company's official online presence, providing accurate information about the company, its ownership, its vision, and its developing business divisions. It also provides a secure channel for clients, suppliers, partners, and the community to engage directly with the company.
 
@@ -24,6 +24,6 @@ Visitors to the website can:
 
 ## Engagement
 
-GEE & SONS INVESTMENT LIMITED welcomes enquiries from government agencies, corporate clients, suppliers, contractors, and the wider community. Our team is committed to responding professionally to every enquiry.
+S&J NIUGINI LIMITED welcomes enquiries from government agencies, corporate clients, suppliers, contractors, and the wider community. Our team is committed to responding professionally to every enquiry.
 
-For more information, please contact us via the [Contact page](/contact) or email [geeandsons@gmail.com](mailto:geeandsons@gmail.com).
+For more information, please contact us via the [Contact page](/contact) or email [accounts@snjniugini.com](mailto:accounts@snjniugini.com).
