@@ -141,9 +141,10 @@ const divisions = [
 
   <style>
     @media print {
-      header, footer, .print\:hidden { display: none !important; }
-      body { background: white !important; }
-      main { padding: 0 !important; }
+      :global(header),
+      :global(footer) { display: none !important; }
+      :global(body) { background: white !important; }
+      :global(main) { padding: 0 !important; }
     }
   </style>
 

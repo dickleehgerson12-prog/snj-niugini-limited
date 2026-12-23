@@ -10,7 +10,7 @@ export interface Props {
 const {
   title,
   description = 'GEE & SONS INVESTMENT LIMITED — Building Opportunities. Delivering Solutions. A 100% Papua New Guinean owned diversified enterprise based in Port Moresby.',
-  image = '/og-image.png',
+  image = '/images/hero-2.jpg',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -72,6 +72,9 @@ const navLinks = [
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={`${title} | GEE & SONS INVESTMENT LIMITED`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
@@ -102,7 +105,10 @@ const navLinks = [
     <!-- ==========================================
          TRANSLUCENT UTILITY BAR + FLOATING PILL NAVBAR
          ========================================== -->
-    <header class="sticky top-0 z-50 bg-gradient-to-b from-brand-dark/55 via-brand-dark/25 to-transparent backdrop-blur-[2px]">
+    <header
+      id="site-header"
+      class="sticky top-0 z-50 bg-gradient-to-b from-brand-dark/55 via-brand-dark/25 to-transparent backdrop-blur-[2px] transition-all duration-300 ease-out"
+    >
 
       <!-- TOP UTILITY BAR (Translucent Glass) -->
       <div class="bg-brand-dark/35 backdrop-blur-md border-b border-white/10 text-gray-200 text-[13px] hidden md:block">
@@ -138,6 +144,7 @@ const navLinks = [
                 target={social.href !== '#' ? '_blank' : undefined}
                 rel={social.href !== '#' ? 'noopener noreferrer' : undefined}
                 aria-label={social.label}
+                title={`${social.name}${social.href === '#' ? ' (Coming Soon)' : ''}`}
                 class="w-7 h-7 rounded-full bg-white/10 hover:bg-brand-accent text-gray-200 hover:text-white flex items-center justify-center transition-colors"
               >
                 {social.icon === 'whatsapp' && (
@@ -445,7 +452,7 @@ const navLinks = [
         <!-- 3. BOTTOM COPYRIGHT BAR (Outside Card) -->
         <div class="mt-8 pt-2 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-gray-400">
           <p>
-            Copyright &copy; {new Date().getFullYear()}
+            Copyright &copy; {new Date().getFullYear()}{' '}
             <span class="text-brand-accent font-bold">GEE &amp; SONS INVESTMENT LIMITED</span>.
             All Rights Reserved.
           </p>
@@ -461,10 +468,44 @@ const navLinks = [
 
     <!-- Mobile menu toggle script -->
     <script>
+      const header = document.getElementById('site-header');
       const btn = document.getElementById('mobile-menu-btn');
       const menu = document.getElementById('mobile-menu');
       const iconOpen = document.getElementById('icon-open');
       const iconClose = document.getElementById('icon-close');
+
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+
+      const setHeaderHidden = (hidden) => {
+        header?.classList.toggle('header-hidden', hidden);
+        if (hidden) {
+          header?.setAttribute('inert', '');
+        } else {
+          header?.removeAttribute('inert');
+        }
+      };
+
+      const onScroll = () => {
+        const currentScrollY = window.scrollY;
+        if (!header) return;
+
+        if (currentScrollY > lastScrollY && currentScrollY > 120 && btn?.getAttribute('aria-expanded') !== 'true') {
+          setHeaderHidden(true);
+        } else if (currentScrollY < lastScrollY || currentScrollY <= 120 || btn?.getAttribute('aria-expanded') === 'true') {
+          setHeaderHidden(false);
+        }
+
+        header.classList.toggle('header-scrolled', currentScrollY > 20);
+        lastScrollY = currentScrollY;
+        ticking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        window.requestAnimationFrame(onScroll);
+        ticking = true;
+      }, { passive: true });
 
       btn?.addEventListener('click', () => {
         const isOpen = !menu?.classList.contains('hidden');

@@ -15,12 +15,30 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
   body {
-    @apply bg-brand-white text-brand-text font-sans antialiased overflow-x-hidden;
+    @apply bg-brand-white text-brand-text font-sans antialiased;
+    overflow-x: clip;
   }
   h1, h2, h3, h4, h5, h6 {
     @apply text-brand-dark font-extrabold tracking-[-0.015em];
   }
+}
+
+#site-header {
+  will-change: transform, opacity;
+}
+
+#site-header.header-hidden {
+  transform: translateY(-110%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#site-header.header-scrolled {
+  background: rgba(11, 21, 40, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
