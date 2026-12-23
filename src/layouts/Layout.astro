@@ -167,15 +167,9 @@ const navLinks = [
       ]}
     >
 
-      <!-- TOP UTILITY BAR (Translucent Glass) -->
-      <div
-        class:list={[
-          'text-[13px] hidden md:block border-b',
-          isHome
-            ? 'bg-brand-dark/35 backdrop-blur-md border-white/10 text-gray-200'
-            : 'bg-brand-dark/80 backdrop-blur-md border-white/10 text-gray-200',
-        ]}
-      >
+      <!-- TOP UTILITY BAR (Home page only) -->
+      {isHome && (
+      <div class="bg-brand-dark/35 backdrop-blur-md border-b border-white/10 text-gray-200 text-[13px] hidden md:block">
       <div class="max-w-[1560px] mx-auto px-6 lg:px-10 py-2.5 flex justify-between items-center">
         <div class="flex items-center gap-8">
           <a href="tel:+67573435622" class="flex items-center gap-2 hover:text-brand-accent transition-colors">
@@ -237,9 +231,15 @@ const navLinks = [
         </div>
       </div>
     </div>
+      )}
 
       <!-- FLOATING PILL NAVBAR (Translucent Glass) -->
-      <div class="max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-3">
+      <div
+        class:list={[
+          'max-w-[1560px] mx-auto px-4 sm:px-6 lg:px-10 pt-3 pb-3',
+          !isHome && 'pt-4 sm:pt-5',
+        ]}
+      >
         <div
           class:list={[
             'rounded-full px-6 sm:px-8 lg:px-10 h-16 sm:h-20 flex justify-between items-center shadow-xl border transition-colors',

@@ -22,9 +22,9 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
   <!-- DIVISIONS GRID -->
   <section class="bg-brand-white py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 items-stretch auto-rows-fr">
         {businesses.map((b, idx) => (
-          <div class="reveal" style={`transition-delay:${Math.min(idx * 70, 420)}ms`}>
+          <div class="reveal h-full" style={`transition-delay:${Math.min(idx * 70, 420)}ms`}>
             <DivisionCard
               title={b.data.title}
               summary={b.data.summary}

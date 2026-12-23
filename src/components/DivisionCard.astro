@@ -20,10 +20,10 @@ const statusLabel =
 
 <a
   href={`/businesses/${slug}`}
-  class="group w-[320px] sm:w-[350px] shrink-0 snap-start bg-brand-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col border border-gray-100 hover:border-brand-accent/40"
+  class="group h-full w-full bg-brand-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col border border-gray-100 hover:border-brand-accent/40"
 >
   <!-- Split Header: Dark Icon Tab + Angled Edge + Image -->
-  <div class="relative h-40 w-full overflow-hidden bg-brand-dark flex">
+  <div class="relative h-40 w-full overflow-hidden bg-brand-dark flex shrink-0">
     <div
       class="relative z-10 w-28 shrink-0 bg-brand-dark flex items-center justify-center"
       style="clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);"
@@ -47,22 +47,22 @@ const statusLabel =
     </div>
   </div>
 
+  <!-- Card Body -->
   <div class="p-6 flex flex-col flex-grow">
     <span class="inline-block self-start text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded mb-2.5">
       {statusLabel}
     </span>
 
-    <h3 class="text-lg font-extrabold text-brand-dark leading-snug group-hover:text-brand-accent transition-colors">
+    <h3 class="text-lg font-extrabold text-brand-dark leading-snug group-hover:text-brand-accent transition-colors min-h-[2.75rem]">
       {title}
     </h3>
 
-    <p class="mt-2.5 text-sm text-brand-text leading-relaxed flex-grow">
+    <p class="mt-2 text-sm text-brand-text leading-relaxed flex-grow">
       {summary}
     </p>
 
-    <div class="my-4 h-px w-full bg-gray-200"></div>
-
-    <div class="flex items-center gap-3">
+    <!-- Divider + Footer CTA pinned to bottom -->
+    <div class="mt-5 pt-4 border-t border-gray-200 flex items-center gap-3">
       <span class="w-9 h-9 rounded-lg bg-brand-dark group-hover:bg-brand-accent flex items-center justify-center transition-colors shrink-0">
         <svg class="h-4 w-4 text-brand-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />

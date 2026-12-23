@@ -398,18 +398,20 @@ const journeyStats = [
         <!-- Scrollable Track -->
         <div
           id="divisions-track"
-          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 w-full"
+          class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 w-full"
           style="scrollbar-width: none; -ms-overflow-style: none;"
         >
           {divisions.map((div) => (
-            <DivisionCard
-              title={div.title}
-              summary={div.desc}
-              icon={div.icon}
-              slug={div.slug}
-              image={div.image}
-              status={div.status}
-            />
+            <div class="w-[320px] sm:w-[350px] shrink-0 snap-start h-full">
+              <DivisionCard
+                title={div.title}
+                summary={div.desc}
+                icon={div.icon}
+                slug={div.slug}
+                image={div.image}
+                status={div.status}
+              />
+            </div>
           ))}
         </div>
 
