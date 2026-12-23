@@ -1,29 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
-import ShareholderCard from '../components/ShareholderCard.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import CoreValuesWheel from '../components/CoreValuesWheel.astro';
 import GrowthRoadmapScroll from '../components/GrowthRoadmapScroll.astro';
 
-const shareholders = [
-  { name: 'Jimmy Andy', percent: 50, role: 'Shareholder', initials: 'JA', image: '/images/shareholders/jimmy-andy.jpeg' },
-  { name: 'Manu Joe', percent: 25, role: 'Shareholder', initials: 'MJ', image: '/images/shareholders/manu-joe.jpeg' },
-  { name: 'Charlie Doe', percent: 25, role: 'Shareholder', initials: 'CD', image: '/images/shareholders/charlie-doe.jpeg' },
-];
-
-const companyFacts = [
-  { label: 'Legal Name', value: 'GEE & SONS INVESTMENT LIMITED' },
-  { label: 'Registration', value: 'PNG Limited Liability Company' },
-  { label: 'Ownership', value: '100% Papua New Guinean' },
-  { label: 'Compliance', value: 'IPA & TIN Registered' },
-  { label: 'Initial Location', value: 'Gerehu Stage 2, Port Moresby, NCD' },
-  { label: 'Share Capital', value: 'K3,000*' },
-];
-
-const marketCoverage = [
-  'Port Moresby and the National Capital District (initial focus)',
-  'Other provinces of Papua New Guinea (planned expansion)',
-  'Regional and international opportunities (long-term ambition)',
+const shareholders: {
+  name: string;
+  percent: number;
+  role: string;
+  initials: string;
+  color: string;
+  image?: string;
+}[] = [
+  { name: 'Jimmy Andy', percent: 50, role: 'Shareholder', initials: 'JA', color: '#FF5E14', image: '/images/shareholders/jimmy-andy.jpeg' },
+  { name: 'Manu Joe', percent: 25, role: 'Shareholder', initials: 'MJ', color: '#0B1528', image: '/images/shareholders/manu-joe.jpeg' },
+  { name: 'Charlie Doe', percent: 25, role: 'Shareholder', initials: 'CD', color: '#7C8BA1', image: '/images/shareholders/charlie-doe.jpeg' },
 ];
 
 const advantages = [
@@ -134,56 +127,84 @@ const advantages = [
   </section>
 
   <!-- ==========================================
-       3. COMPANY OVERVIEW (Split layout + Details Card)
+       COMPANY OVERVIEW (Centered Header + 2-Col Narrative + Navy Details Band)
        ========================================== -->
-  <section class="bg-brand-white pb-20">
-    <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-        <div class="lg:col-span-7">
-          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Company Overview</span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
-            Building a diversified PNG enterprise with long-term vision.
-          </h2>
-          <p class="mt-5 text-brand-text leading-relaxed">
-            GEE &amp; SONS INVESTMENT LIMITED is a registered Papua New Guinean limited liability company, supported by an IPA registration certificate and a Tax Identification Number certificate. The company is 100% nationally owned and is initially operating from Port Moresby, National Capital District.
-          </p>
-          <p class="mt-4 text-brand-text leading-relaxed">
-            The company intends to develop a diversified business model with interests across multiple commercial sectors. Its initial market focus is Port Moresby and the National Capital District, with plans to expand into other provinces of Papua New Guinea and eventually explore regional and international opportunities.
-          </p>
-          <p class="mt-4 text-brand-text leading-relaxed">
-            GEE &amp; SONS is committed to developing its business divisions responsibly, with a focus on integrity, operational excellence, and sustainable value creation for the communities and partners it serves.
-          </p>
-
-          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="bg-brand-light rounded-xl p-4 border-l-4 border-brand-accent">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-accent">Tagline</div>
-              <div class="mt-1 text-sm font-bold text-brand-dark">Building Opportunities. Delivering Solutions.</div>
-            </div>
-            <div class="bg-brand-light rounded-xl p-4 border-l-4 border-brand-accent">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-accent">Headquarters</div>
-              <div class="mt-1 text-sm font-bold text-brand-dark">Port Moresby, NCD</div>
-            </div>
-            <div class="bg-brand-light rounded-xl p-4 border-l-4 border-brand-accent">
-              <div class="text-xs font-bold uppercase tracking-wider text-brand-accent">Status</div>
-              <div class="mt-1 text-sm font-bold text-brand-dark">All divisions under development</div>
-            </div>
-          </div>
+  <section class="bg-brand-white">
+    <!-- Top White Narrative Block -->
+    <div class="max-w-[1560px] mx-auto px-6 lg:px-10 pt-20 pb-16">
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="mb-8">
+          <SectionHeading
+            eyebrow="Company Overview"
+            title="Building a diversified PNG enterprise with long–term vision."
+            description="GEE & SONS INVESTMENT LIMITED is a registered Papua New Guinean limited liability company, supported by an IPA registration certificate and a Tax Identification Number certificate. The company is 100% nationally owned and is initially operating from Port Moresby, National Capital District."
+            align="center"
+          />
         </div>
 
-        <div class="lg:col-span-5 bg-brand-light rounded-2xl p-8 border-t-4 border-brand-accent shadow-sm">
-          <h3 class="text-lg font-extrabold text-brand-dark mb-5">Company Details</h3>
-          <dl class="space-y-4 text-sm">
-            {companyFacts.map((fact) => (
-              <div class="flex justify-between gap-4 border-b border-gray-200 pb-3 last:border-0 last:pb-0">
-                <dt class="text-brand-text">{fact.label}</dt>
-                <dd class="text-brand-dark font-semibold text-right">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <p class="mt-4 text-xs text-gray-500">
-            *Share capital as established at incorporation, subject to confirmation against official company records.
+        <!-- Two-Column Supporting Paragraphs -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+          <p class="text-sm sm:text-base text-brand-text leading-relaxed">
+            The company intends to develop a diversified business model with interests across multiple commercial sectors. Its initial market focus is Port Moresby and the National Capital District, with plans to expand into other provinces of Papua New Guinea and eventually explore regional and international opportunities.
           </p>
+          <p class="text-sm sm:text-base text-brand-text leading-relaxed">
+            GEE &amp; SONS is committed to developing its business divisions responsibly, with a focus on integrity, operational excellence, and sustainable value creation for the communities and partners it serves.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Full-Width Dark Navy Company Details Band (Share Capital Removed) -->
+    <div class="bg-brand-dark text-white py-14 sm:py-16">
+      <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
+
+        <!-- Top Row: Tagline + Status Pill -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-7 border-b border-white/15">
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <span class="text-white">Building Opportunities.</span>{' '}
+            <span class="text-brand-accent">Delivering Solutions.</span>
+          </h3>
+
+          <span class="inline-flex items-center self-start sm:self-auto border border-brand-accent/70 text-white text-xs sm:text-sm font-semibold px-5 py-2 rounded-full">
+            Status: All divisions under development
+          </span>
+        </div>
+
+        <!-- Company Details Subheading -->
+        <div class="mt-8">
+          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
+            Company Details
+          </span>
+        </div>
+
+        <!-- 3-Column Facts Grid (5 Items: No Share Capital) -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-7">
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Legal Name</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">GEE &amp; SONS INVESTMENT LIMITED</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Registration</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">PNG Limited Liability Company</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Ownership</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">100% Papua New Guinean</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Compliance</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">IPA &amp; TIN Registered</div>
+          </div>
+
+          <div>
+            <div class="text-xs text-gray-400 mb-1">Headquarters / Initial Location</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">Gerehu Stage 2, Port Moresby, NCD</div>
+          </div>
+
         </div>
 
       </div>
@@ -191,45 +212,83 @@ const advantages = [
   </section>
 
   <!-- ==========================================
-       4. OWNERSHIP & SHAREHOLDING
+       4. OWNERSHIP & SHAREHOLDING (Split Donut Chart + Horizontal Cards)
        ========================================== -->
   <section class="bg-brand-light py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <div class="flex items-center justify-center gap-3 mb-3">
-          <span class="h-px w-10 bg-brand-accent"></span>
-          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
-            Ownership &amp; Shareholding
-          </span>
-          <span class="h-px w-10 bg-brand-accent"></span>
+      <div class="mb-14">
+        <SectionHeading
+          eyebrow="Ownership & Shareholding"
+          title="Meet Our Shareholders"
+          description="GEE & SONS INVESTMENT LIMITED is 100% Papua New Guinean owned, held by three shareholders committed to long-term national business development."
+          align="center"
+        />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+        <!-- LEFT: 100% Donut Chart -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div>
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64">
+              <svg viewBox="0 0 200 200" class="w-full h-full -rotate-90">
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#FF5E14" stroke-width="26" stroke-dasharray="232.48 464.95" stroke-dashoffset="0" />
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#0B1528" stroke-width="26" stroke-dasharray="116.24 464.95" stroke-dashoffset="-232.48" />
+                <circle cx="100" cy="100" r="74" fill="none" stroke="#7C8BA1" stroke-width="26" stroke-dasharray="116.24 464.95" stroke-dashoffset="-348.72" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span class="text-4xl sm:text-5xl font-extrabold text-brand-dark tracking-tight">100%</span>
+                <span class="text-xs sm:text-sm font-semibold text-brand-text mt-1">Nationally owned</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-5 text-sm font-extrabold text-brand-dark tracking-tight">
+            Total Issued Shareholding
+          </p>
         </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
-          Meet Our Shareholders
-        </h2>
-        <p class="mt-4 text-brand-text">
-          GEE &amp; SONS INVESTMENT LIMITED is 100% Papua New Guinean owned, held by three shareholders committed to long-term national business development.
-        </p>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto">
-        {shareholders.map((s) => (
-          <ShareholderCard
-            name={s.name}
-            role={s.role}
-            percent={s.percent}
-            initials={s.initials}
-            image={s.image}
-          />
-        ))}
-      </div>
+        <!-- RIGHT: 3 Horizontal Shareholder Cards -->
+        <div class="lg:col-span-7 space-y-5">
+          {shareholders.map((s) => (
+            <div class="bg-brand-white rounded-2xl p-5 sm:p-6 shadow-sm border border-gray-200/80 hover:shadow-md hover:border-brand-accent/40 transition-all flex items-center justify-between gap-5">
 
-      <div class="mt-14 max-w-2xl mx-auto bg-brand-white rounded-xl p-5 border border-gray-200 text-center">
-        <p class="text-xs text-brand-text leading-relaxed">
-          <strong class="text-brand-dark">Total Issued Shareholding:</strong> 100% nationally owned (Jimmy Andy 50%, Manu Joe 25%, Charlie Doe 25%). Share capital at incorporation is K3,000, subject to confirmation against official company records.
-        </p>
-      </div>
+              <div class="flex items-center gap-5 sm:gap-6">
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden shrink-0 bg-brand-dark flex items-center justify-center relative border border-gray-200">
+                  {s.image ? (
+                    <img
+                      src={s.image}
+                      alt={s.name}
+                      class="w-full h-full object-cover object-center"
+                      onerror={`this.style.display='none';this.nextElementSibling.style.display='flex';`}
+                    />
+                  ) : null}
+                  <div
+                    class:list={['w-full h-full items-center justify-center bg-brand-dark', s.image ? 'hidden' : 'flex']}
+                  >
+                    <span class="text-brand-gold font-extrabold text-xl sm:text-2xl tracking-wider">{s.initials}</span>
+                  </div>
+                </div>
 
+                <div>
+                  <h3 class="text-xl sm:text-2xl font-extrabold text-brand-dark leading-tight">
+                    {s.name}
+                  </h3>
+                  <div class="mt-1.5 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style={`background-color: ${s.color};`}></span>
+                    <span class="text-sm text-brand-text font-medium">{s.role}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="text-3xl sm:text-5xl font-extrabold text-brand-dark tracking-tight pr-2 sm:pr-4 shrink-0">
+                {s.percent}%
+              </div>
+
+            </div>
+          ))}
+        </div>
+
+      </div>
     </div>
   </section>
 
@@ -301,20 +360,13 @@ const advantages = [
        ========================================== -->
   <section class="bg-brand-white py-24">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="flex items-center justify-center gap-3 mb-3">
-          <span class="h-px w-8 bg-brand-accent"></span>
-          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
-            Core Values
-          </span>
-          <span class="h-px w-8 bg-brand-accent"></span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark">
-          The Principles We Work By
-        </h2>
-        <p class="mt-3 text-brand-text text-sm sm:text-base">
-          Eight corporate values guiding GEE &amp; SONS INVESTMENT LIMITED as we build a diversified Papua New Guinean enterprise. Hover over any value to view its meaning.
-        </p>
+      <div class="mb-12">
+        <SectionHeading
+          eyebrow="Core Values"
+          title="The Principles We Work By"
+          description="Eight corporate values guiding GEE & SONS INVESTMENT LIMITED as we build a diversified Papua New Guinean enterprise. Hover over any value to view its meaning."
+          align="center"
+        />
       </div>
 
       <CoreValuesWheel />
@@ -326,16 +378,18 @@ const advantages = [
        ========================================== -->
   <section class="bg-brand-light py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
+      <div class="mb-12">
+        <SectionHeading
+          eyebrow="Management & Governance"
+          title="Structured for accountability and growth."
+          align="center"
+        />
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
 
-        <!-- Left Column: Heading & Narrative -->
+        <!-- Left Column: Narrative -->
         <div class="lg:col-span-4">
-          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.2em]">
-            Management &amp; Governance
-          </span>
-          <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-tight">
-            Structured for accountability and growth.
-          </h2>
           <p class="mt-5 text-brand-text leading-relaxed text-sm sm:text-base">
             GEE &amp; SONS INVESTMENT LIMITED operates under a formal corporate governance structure appropriate for a registered PNG limited liability company. The company is directed by its shareholders and managed in accordance with its constitutional documents and applicable Papua New Guinean legal requirements.
           </p>
@@ -382,68 +436,135 @@ const advantages = [
   </section>
 
   <!-- ==========================================
-       8. MARKET COVERAGE & COMPETITIVE ADVANTAGE
+       8. MARKET COVERAGE & COMPETITIVE ADVANTAGE (Upgraded Bento Cards)
        ========================================== -->
   <section class="bg-brand-white py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="bg-brand-light rounded-2xl p-8 border-t-4 border-brand-accent">
-          <h3 class="text-xl font-extrabold text-brand-dark mb-4">Market Coverage</h3>
-          <p class="text-sm text-brand-text leading-relaxed mb-4">
-            The company's initial market focus is Port Moresby and the National Capital District — Papua New Guinea's commercial and administrative centre.
-          </p>
-          <ul class="space-y-3 text-sm text-brand-text">
-            {marketCoverage.map((item) => (
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-accent font-bold mt-0.5">•</span>
-                <span>{item}</span>
+
+        <!-- Market Coverage Card -->
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+          <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-brand-dark">Market Coverage</h3>
+          </div>
+
+          <div class="p-7 flex-grow">
+            <p class="text-sm text-brand-text leading-relaxed mb-6">
+              The company's initial market focus is Port Moresby and the National Capital District — Papua New Guinea's commercial and administrative centre.
+            </p>
+
+            <ol class="space-y-4">
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-dark text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                <span class="text-sm font-medium text-brand-dark leading-relaxed">Port Moresby and the National Capital District <span class="text-brand-text font-normal">(initial focus)</span></span>
               </li>
-            ))}
-          </ul>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-dark text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                <span class="text-sm font-medium text-brand-dark leading-relaxed">Other provinces of Papua New Guinea <span class="text-brand-text font-normal">(planned expansion)</span></span>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="w-7 h-7 rounded-full bg-brand-dark text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                <span class="text-sm font-medium text-brand-dark leading-relaxed">Regional and international opportunities <span class="text-brand-text font-normal">(long-term ambition)</span></span>
+              </li>
+            </ol>
+          </div>
         </div>
 
-        <div class="bg-brand-light rounded-2xl p-8 border-t-4 border-brand-accent">
-          <h3 class="text-xl font-extrabold text-brand-dark mb-4">Competitive Advantage</h3>
-          <ul class="space-y-3 text-sm text-brand-text">
+        <!-- Competitive Advantage Card -->
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+          <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-extrabold text-brand-dark">Competitive Advantage</h3>
+          </div>
+
+          <div class="p-7 flex-grow">
+            <ul class="space-y-3">
             {advantages.map((adv) => (
-              <li class="flex items-start gap-2.5">
-                <span class="text-brand-accent font-bold mt-0.5">✓</span>
-                <span>{adv}</span>
+              <li class="flex items-center gap-3 bg-brand-light rounded-xl px-4 py-3">
+                <span class="text-brand-accent font-extrabold text-base shrink-0">✓</span>
+                <span class="text-sm font-semibold text-brand-dark leading-snug">{adv}</span>
               </li>
             ))}
-          </ul>
+            </ul>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
 
   <!-- ==========================================
-       9. HSE & COMPLIANCE + CSR
+       9. HSE & COMPLIANCE + CSR (Upgraded Header Cards)
        ========================================== -->
   <section class="bg-brand-light py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <div class="bg-brand-white rounded-2xl p-8 shadow-sm border-t-4 border-brand-accent">
-          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Health, Safety, Quality &amp; Compliance</span>
-          <h3 class="mt-3 text-xl font-extrabold text-brand-dark">Operating to PNG standards.</h3>
-          <p class="mt-4 text-sm text-brand-text leading-relaxed">
-            GEE &amp; SONS is committed to operating in accordance with applicable Papua New Guinean legal, tax, regulatory, and commercial requirements. Health, safety, quality, and compliance considerations will be embedded into each business division as it is developed.
-          </p>
-          <p class="mt-3 text-sm text-brand-text leading-relaxed">
-            The company maintains appropriate corporate registration (IPA and TIN) and will pursue industry-specific licences and certifications where required by particular divisions as those divisions become operational.
-          </p>
+        <!-- HSE & Compliance Card -->
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+          <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-brand-accent text-[11px] font-extrabold uppercase tracking-[0.2em]">
+                Health, Safety, Quality &amp; Compliance
+              </span>
+              <h3 class="text-xl font-extrabold text-brand-dark mt-0.5">
+                Operating to PNG standards.
+              </h3>
+            </div>
+          </div>
+
+          <div class="p-7 space-y-4 text-sm text-brand-text leading-relaxed flex-grow">
+            <p>
+              GEE &amp; SONS is committed to operating in accordance with applicable Papua New Guinean legal, tax, regulatory, and commercial requirements. Health, safety, quality, and compliance considerations will be embedded into each business division as it is developed.
+            </p>
+            <p>
+              The company maintains appropriate corporate registration (IPA and TIN) and will pursue industry-specific licences and certifications where required by particular divisions as those divisions become operational.
+            </p>
+          </div>
         </div>
 
-        <div class="bg-brand-white rounded-2xl p-8 shadow-sm border-t-4 border-brand-accent">
-          <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">Corporate Social Responsibility</span>
-          <h3 class="mt-3 text-xl font-extrabold text-brand-dark">Contributing to Papua New Guinea.</h3>
-          <p class="mt-4 text-sm text-brand-text leading-relaxed">
-            GEE &amp; SONS recognises the importance of contributing positively to the communities in which it operates. The company's corporate social responsibility approach is grounded in its values of national pride, community development, and long-term value creation.
-          </p>
-          <p class="mt-3 text-sm text-brand-text leading-relaxed">
-            As the company grows, its CSR initiatives will focus on supporting local economic participation, community development, and sustainable business practices across Papua New Guinea.
-          </p>
+        <!-- CSR Card -->
+        <div class="bg-brand-white rounded-2xl shadow-md border border-gray-200/80 overflow-hidden flex flex-col">
+          <div class="bg-[#FFF4EC] border-b border-orange-100 px-7 py-6 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-dark flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="h-6 w-6 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-brand-accent text-[11px] font-extrabold uppercase tracking-[0.2em]">
+                Corporate Social Responsibility
+              </span>
+              <h3 class="text-xl font-extrabold text-brand-dark mt-0.5">
+                Contributing to Papua New Guinea.
+              </h3>
+            </div>
+          </div>
+
+          <div class="p-7 space-y-4 text-sm text-brand-text leading-relaxed flex-grow">
+            <p>
+              GEE &amp; SONS recognises the importance of contributing positively to the communities in which it operates. The company's corporate social responsibility approach is grounded in its values of national pride, community development, and long-term value creation.
+            </p>
+            <p>
+              As the company grows, its CSR initiatives will focus on supporting local economic participation, community development, and sustainable business practices across Papua New Guinea.
+            </p>
+          </div>
         </div>
+
       </div>
     </div>
   </section>
@@ -460,6 +581,22 @@ const advantages = [
       </p>
     </div>
   </div>
+
+  <!-- FAQ SECTION -->
+  <FaqSection
+    eyebrow="About FAQ"
+    title="Corporate & Ownership Questions"
+    description="Common questions about our company registration, ownership structure, governance, and long-term strategy in Papua New Guinea."
+    faqs={[
+      { q: 'Who owns GEE & SONS INVESTMENT LIMITED?', a: 'GEE & SONS INVESTMENT LIMITED is 100% Papua New Guinean owned, held by three shareholders: Jimmy Andy (50%), Manu Joe (25%), and Charlie Doe (25%).' },
+      { q: 'Is the company formally registered in Papua New Guinea?', a: 'Yes. The company is a registered PNG limited liability company supported by an IPA registration certificate and a Tax Identification Number (TIN) certificate.' },
+      { q: 'Where is GEE & SONS based?', a: 'Our initial office is located at Gerehu Stage 2, Port Moresby, National Capital District. We plan to expand into other provinces of Papua New Guinea over time.' },
+      { q: 'What is the company’s long-term vision?', a: 'Our approved vision is to become PNG’s leading diversified business solutions provider by 2040, setting the benchmark for excellence, innovation, and reliability.' },
+      { q: 'Are all eight business divisions operating yet?', a: 'All eight divisions are currently under development as part of our phased growth roadmap. We welcome early enquiries and registrations of interest.' },
+    ]}
+    ctaLabel="Explore Our Businesses"
+    ctaHref="/businesses"
+  />
 
   <!-- ==========================================
        11. CTA BANNER

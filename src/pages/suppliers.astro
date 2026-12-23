@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 
 // ⚠️ Use your Formspree endpoint here
@@ -21,9 +23,12 @@ const FORMSPREE_SUPPLIER = 'https://formspree.io/f/YOUR_FORM_ID';
   <!-- ENGAGEMENT OPTIONS -->
   <section class="bg-brand-white py-16">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-brand-accent text-xs font-bold uppercase tracking-[0.2em]">How We Engage</span>
-        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark">Opportunities for collaboration</h2>
+      <div class="mb-12">
+        <SectionHeading
+          eyebrow="How We Engage"
+          title="Opportunities for collaboration"
+          align="center"
+        />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -108,8 +113,14 @@ const FORMSPREE_SUPPLIER = 'https://formspree.io/f/YOUR_FORM_ID';
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
         <div class="lg:col-span-2 bg-brand-white rounded-xl p-8 shadow-sm">
-          <h2 class="text-2xl font-extrabold text-brand-dark mb-2">Register your interest</h2>
-          <p class="text-sm text-brand-text mb-6">Complete the form below and our team will be in touch.</p>
+          <div class="mb-8">
+            <SectionHeading
+              eyebrow="Supplier Registration"
+              title="Register your interest"
+              description="Complete the form below and our team will be in touch."
+              align="center"
+            />
+          </div>
           <EnquiryForm endpoint={FORMSPREE_SUPPLIER} formType="supplier" />
         </div>
 
@@ -137,5 +148,20 @@ const FORMSPREE_SUPPLIER = 'https://formspree.io/f/YOUR_FORM_ID';
       </div>
     </div>
   </section>
+
+  <!-- FAQ SECTION -->
+  <FaqSection
+    eyebrow="Supplier FAQ"
+    title="Supplier & Partnership Questions"
+    description="Common questions about supplier registration, contractor enquiries, and partnership opportunities with GEE & SONS."
+    faqs={[
+      { q: 'Does submitting a supplier enquiry create a formal agreement?', a: 'No. Submitting this form registers your interest only. Any formal supplier, contractor, distribution, or agency relationship must be confirmed in writing by an authorised GEE & SONS representative.' },
+      { q: 'What types of suppliers are you looking for?', a: 'We welcome suppliers aligned with our eight developing divisions, including logistics, construction materials, property services, IT and electronics, office supplies, automotive parts, solar, furniture, cleaning, and agricultural products.' },
+      { q: 'How are supplier registrations reviewed?', a: 'Our team reviews submitted information as each division progresses toward operational readiness and will contact relevant suppliers when opportunities arise.' },
+      { q: 'Can international suppliers or brands register interest?', a: 'Yes. We welcome enquiries from international principals, brands, and distributors interested in PNG market representation.' },
+    ]}
+    ctaLabel="Submit Supplier Enquiry"
+    ctaHref="/contact"
+  />
 
 </Layout>

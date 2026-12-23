@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageHero from '../../components/PageHero.astro';
+import FaqSection from '../../components/FaqSection.astro';
 import { getCollection } from 'astro:content';
 import DivisionCard from '../../components/DivisionCard.astro';
 
@@ -19,7 +20,7 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
   />
 
   <!-- DIVISIONS GRID -->
-  <section class="bg-brand-light py-20">
+  <section class="bg-brand-white py-20">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
         {businesses.map((b) => (
@@ -35,6 +36,9 @@ const businesses = (await getCollection('businesses')).sort((a, b) => a.data.ord
       </div>
     </div>
   </section>
+
+  <!-- FAQ SECTION -->
+  <FaqSection />
 
   <!-- CTA -->
   <section class="bg-brand-dark text-brand-white py-16">

@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 
 const FORMSPREE_CONTACT = 'https://formspree.io/f/YOUR_FORM_ID';
 
@@ -34,16 +36,12 @@ const divisions = [
        ========================================== -->
   <section class="bg-brand-white py-16">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="flex items-center justify-center gap-2.5 mb-2">
-          <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-          </svg>
-          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">Contact Us</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-dark">
-          Start Your Journey with Us
-        </h2>
+      <div class="mb-12">
+        <SectionHeading
+          eyebrow="Contact Us"
+          title="Start Your Journey with Us"
+          align="center"
+        />
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -114,16 +112,12 @@ const divisions = [
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
 
       <!-- Section Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <div class="flex items-center justify-center gap-2.5 mb-2">
-          <svg class="h-5 w-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-          </svg>
-          <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">Get In Touch</span>
-        </div>
-        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark">
-          Reach out anytime for help!
-        </h2>
+      <div class="mb-10">
+        <SectionHeading
+          eyebrow="Get In Touch"
+          title="Reach out anytime for help!"
+          align="center"
+        />
       </div>
 
       <!-- 2-Column Layout: Left Map + Right Photo Glass Form -->
@@ -291,5 +285,20 @@ const divisions = [
 
     </div>
   </section>
+
+  <!-- FAQ SECTION -->
+  <FaqSection
+    eyebrow="Contact FAQ"
+    title="General Contact Questions"
+    description="Quick answers on reaching our team, response times, and office visits."
+    faqs={[
+      { q: 'How quickly does GEE & SONS respond to enquiries?', a: 'We aim to respond to all contact and quotation enquiries within 1–2 business days.' },
+      { q: 'Can I visit the office in person?', a: 'Our office is located at Gerehu Stage 2, Port Moresby, NCD. We recommend contacting us by phone or email beforehand to arrange an appointment.' },
+      { q: 'What is the best way to contact the team after hours?', a: 'Send an email to geeandsons@gmail.com or leave a WhatsApp message at +675 7343 5622. After-hours enquiries are answered on the next business day.' },
+      { q: 'Can I request a quotation directly from the Contact page?', a: 'Yes — you can select your preferred division in the contact form, or use our dedicated Request a Quotation page for detailed requirements and attachments.' },
+    ]}
+    ctaLabel="Request a Quotation"
+    ctaHref="/quotation"
+  />
 
 </Layout>

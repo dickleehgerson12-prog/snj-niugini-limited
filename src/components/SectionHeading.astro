@@ -1,0 +1,43 @@
+---
+export interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  align?: 'center' | 'left';
+}
+
+const {
+  eyebrow,
+  title,
+  description,
+  align = 'center',
+} = Astro.props;
+
+const isCenter = align === 'center';
+---
+
+<div class:list={[
+  'max-w-3xl',
+  isCenter ? 'text-center mx-auto' : 'text-left',
+]}>
+  <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
+    {eyebrow}
+  </span>
+
+  <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-[1.15] tracking-tight">
+    {title}
+  </h2>
+
+  <!-- Short Orange Divider Bar -->
+  <div class:list={[
+    'w-14 h-1 bg-brand-accent rounded-full mt-5',
+    isCenter ? 'mx-auto' : '',
+    description ? 'mb-5' : 'mb-0',
+  ]}></div>
+
+  {description && (
+    <p class="text-sm sm:text-base text-brand-text leading-relaxed">
+      {description}
+    </p>
+  )}
+</div>

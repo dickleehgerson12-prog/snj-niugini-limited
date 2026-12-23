@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import FaqSection from '../components/FaqSection.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 
 // ⚠️ PASTE YOUR FORMSPREE ENDPOINT HERE
@@ -74,5 +75,20 @@ const FORMSPREE_QUOTATION = 'https://formspree.io/f/YOUR_FORM_ID';
       </div>
     </div>
   </section>
+
+  <!-- FAQ SECTION -->
+  <FaqSection
+    eyebrow="Quotation FAQ"
+    title="Quotation Request Questions"
+    description="Common questions about preparing your quotation request and what happens after submission."
+    faqs={[
+      { q: 'What information should I include in my quotation request?', a: 'Please include your preferred division, a clear description of the product or service required, quantities, timelines, delivery location, and any supporting documents or specifications.' },
+      { q: 'How long does it take to receive a response?', a: 'Our team aims to respond to quotation requests within 1–2 business days.' },
+      { q: 'Can I request a quotation for a division currently under development?', a: 'Yes. We welcome early quotation requests and will log your requirement and advise on timeline and availability as each division progresses.' },
+      { q: 'Can I attach supporting documents?', a: 'Yes. The quotation form supports PDF, DOC, XLS, JPG, and PNG attachments up to 10 MB.' },
+    ]}
+    ctaLabel="Contact Us Directly"
+    ctaHref="/contact"
+  />
 
 </Layout>

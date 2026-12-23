@@ -1,6 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import FaqSection from '../components/FaqSection.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 import { getCollection } from 'astro:content';
 import EnquiryForm from '../components/EnquiryForm.astro';
 
@@ -28,11 +30,13 @@ const fmtDate = (d: Date) =>
   <!-- OPEN POSITIONS / EXPRESSIONS OF INTEREST -->
   <section class="bg-brand-light py-16">
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
-      <div class="max-w-2xl mb-10">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-dark">Current Opportunities</h2>
-        <p class="mt-2 text-brand-text">
-          The following openings and expressions of interest are currently listed.
-        </p>
+      <div class="mb-12">
+        <SectionHeading
+          eyebrow="Careers"
+          title="Current Opportunities"
+          description="The following openings and expressions of interest are currently listed."
+          align="center"
+        />
       </div>
 
       {jobs.length === 0 ? (
@@ -81,11 +85,17 @@ const fmtDate = (d: Date) =>
     <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <div class="lg:col-span-2 bg-brand-light rounded-xl p-8">
-          <h2 class="text-2xl font-extrabold text-brand-dark mb-2">Submit an Expression of Interest</h2>
-          <p class="text-sm text-brand-text mb-6">
-            Not seeing a specific vacancy? Submit your details below and we will retain your expression of interest for future consideration. Please attach your CV or resume where available.
-          </p>
-          <EnquiryForm endpoint={FORMSPREE_CAREERS} formType="contact" />
+          <div class="mb-8">
+            <SectionHeading
+              eyebrow="Join Our Team"
+              title="Submit an Expression of Interest"
+              description="Not seeing a specific vacancy? Submit your details below and we will retain your expression of interest for future consideration. Please attach your CV or resume where available."
+              align="center"
+            />
+          </div>
+          <div id="careers-form">
+            <EnquiryForm endpoint={FORMSPREE_CAREERS} formType="contact" />
+          </div>
         </div>
 
         <aside class="space-y-6">
@@ -109,5 +119,20 @@ const fmtDate = (d: Date) =>
       </div>
     </div>
   </section>
+
+  <!-- FAQ SECTION -->
+  <FaqSection
+    eyebrow="Careers FAQ"
+    title="Recruitment & Expression of Interest Questions"
+    description="Information for Papua New Guinean professionals submitting expressions of interest or applying for future roles."
+    faqs={[
+      { q: 'Can I submit an expression of interest if no specific vacancy is listed?', a: 'Yes. Submit a General Expression of Interest through the form on this page along with your CV or resume. We retain expressions of interest for future consideration as divisions develop.' },
+      { q: 'How will I be contacted about my expression of interest?', a: 'Our team will contact shortlisted candidates directly using the email or phone details provided in the submission.' },
+      { q: 'Are internships offered?', a: 'Where internship opportunities are offered, they will be published on this Careers page with application instructions.' },
+      { q: 'How is personal information handled during recruitment?', a: 'All applicant information is treated confidentially and used solely for recruitment purposes in accordance with our Privacy Notice.' },
+    ]}
+    ctaLabel="Submit Expression of Interest"
+    ctaHref="#careers-form"
+  />
 
 </Layout>

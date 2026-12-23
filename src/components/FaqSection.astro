@@ -1,0 +1,108 @@
+---
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export interface Props {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  faqs?: FaqItem[];
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  eyebrow = 'FAQ',
+  title = 'Frequently Asked Questions',
+  description = 'Find quick answers to common questions about GEE & SONS INVESTMENT LIMITED and our business divisions.',
+  faqs = [
+    {
+      q: 'Are GEE & SONS business divisions currently operating?',
+      a: 'All eight business divisions are currently under development as part of our phased corporate roadmap. We are not yet accepting operational contracts, but we welcome early enquiries, quotation requests, and expressions of interest from potential clients, suppliers, and partners.',
+    },
+    {
+      q: 'How do I request a quotation for a specific division?',
+      a: 'Visit the Request a Quotation page or use the Quick Enquiry form on any business division page. Select your preferred division, describe your requirement, and attach any supporting documents. Our team responds within 1–2 business days.',
+    },
+    {
+      q: 'How can suppliers or contractors register interest?',
+      a: 'Head to our Suppliers & Partnerships page and complete the supplier registration form. We welcome expressions of interest across logistics, construction, property, professional services, wholesale, technology, automotive, and general trading.',
+    },
+    {
+      q: 'Is GEE & SONS INVESTMENT LIMITED a registered PNG company?',
+      a: 'Yes. GEE & SONS INVESTMENT LIMITED is a 100% Papua New Guinean owned limited liability company registered in Papua New Guinea, supported by an IPA registration certificate and a Tax Identification Number (TIN) certificate.',
+    },
+    {
+      q: 'Where is the company headquartered and where does it operate?',
+      a: 'Our initial office is located at Gerehu Stage 2, Port Moresby, National Capital District. Our initial market focus is Port Moresby and the NCD, with plans to expand into other provinces of Papua New Guinea and eventually regional markets.',
+    },
+    {
+      q: 'What are your business hours and how can I contact the team?',
+      a: 'Our office hours are Monday–Friday, 8:30 AM – 5:00 PM (PNG time). You can reach us by phone or WhatsApp at +675 7343 5622, by email at geeandsons@gmail.com, or via the Contact Us page. After-hours enquiries are answered on the next business day.',
+    },
+  ],
+  ctaLabel = 'Still have a question? Contact Us',
+  ctaHref = '/contact',
+} = Astro.props;
+---
+
+<section class="relative bg-brand-light py-20 border-t-2 border-gray-200">
+  <!-- Centered Orange Accent Divider Line -->
+  <div class="absolute top-0 inset-x-0 flex justify-center -translate-y-1/2 pointer-events-none">
+    <div class="w-24 h-1 bg-brand-accent rounded-full"></div>
+  </div>
+
+  <div class="max-w-[1560px] mx-auto px-6 lg:px-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28">
+        <span class="text-brand-accent text-xs font-extrabold uppercase tracking-[0.22em]">
+          {eyebrow}
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-brand-dark leading-[1.15] tracking-tight">
+          {title}
+        </h2>
+
+        <div class="w-14 h-1 bg-brand-accent rounded-full mt-5 mb-5"></div>
+
+        <p class="text-sm sm:text-base text-brand-text leading-relaxed">
+          {description}
+        </p>
+
+        <div class="mt-7">
+          <a
+            href={ctaHref}
+            class="inline-flex items-center gap-2 bg-brand-accent hover:bg-orange-600 text-white font-bold text-sm px-7 py-3.5 rounded-full transition-all shadow-md shadow-brand-accent/25"
+          >
+            {ctaLabel}
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M7 17L17 7M17 7H7M17 7v10" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-3.5">
+        {faqs.map((faq, idx) => (
+          <details
+            class="group bg-brand-white rounded-2xl border border-gray-200/90 px-6 py-5 open:border-brand-accent open:shadow-md transition-all"
+            open={idx === 0}
+          >
+            <summary class="flex justify-between items-center gap-4 cursor-pointer list-none font-extrabold text-brand-dark text-base sm:text-lg">
+              <span>{faq.q}</span>
+              <span class="w-8 h-8 rounded-full bg-brand-light group-open:bg-brand-accent group-open:text-white text-brand-dark flex items-center justify-center text-lg font-bold shrink-0 transition-colors">
+                <span class="group-open:hidden">+</span>
+                <span class="hidden group-open:inline">−</span>
+              </span>
+            </summary>
+            <p class="mt-3.5 text-sm sm:text-base text-brand-text leading-relaxed pr-8">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
