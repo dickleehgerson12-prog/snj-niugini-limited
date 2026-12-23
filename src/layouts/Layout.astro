@@ -599,7 +599,7 @@ const navLinks = [
       let lastScrollY = window.scrollY;
       let ticking = false;
 
-      const setHeaderHidden = (hidden) => {
+      const setHeaderHidden = (hidden: boolean) => {
         header?.classList.toggle('header-hidden', hidden);
         if (hidden) {
           header?.setAttribute('inert', '');
