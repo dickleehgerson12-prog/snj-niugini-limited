@@ -388,21 +388,21 @@ const journeyStats = [
           type="button"
           id="divisions-prev"
           aria-label="Scroll divisions left"
-          class="absolute -left-3 sm:-left-5 z-20 w-11 h-11 rounded-full bg-brand-dark hover:bg-brand-accent text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
+          class="absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-brand-dark hover:bg-brand-accent text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
           </svg>
         </button>
 
-        <!-- Scrollable Track -->
+        <!-- Scrollable Track (add px-14 so arrows don't cover cards) -->
         <div
           id="divisions-track"
-          class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 w-full"
+          class="flex items-stretch gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-14 w-full"
           style="scrollbar-width: none; -ms-overflow-style: none;"
         >
           {divisions.map((div) => (
-            <div class="w-[320px] sm:w-[350px] shrink-0 snap-start h-full">
+            <div class="snap-start shrink-0 w-[320px] sm:w-[350px]">
               <DivisionCard
                 title={div.title}
                 summary={div.desc}
@@ -410,6 +410,7 @@ const journeyStats = [
                 slug={div.slug}
                 image={div.image}
                 status={div.status}
+                fixedHeight={true}
               />
             </div>
           ))}
@@ -420,7 +421,7 @@ const journeyStats = [
           type="button"
           id="divisions-next"
           aria-label="Scroll divisions right"
-          class="absolute -right-3 sm:-right-5 z-20 w-11 h-11 rounded-full bg-brand-accent hover:bg-orange-600 text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
+          class="absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-brand-accent hover:bg-orange-600 text-white shadow-xl flex items-center justify-center transition-colors shrink-0"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -771,7 +772,7 @@ const journeyStats = [
     const divPrev = document.getElementById('divisions-prev');
     const divNext = document.getElementById('divisions-next');
 
-    const scrollAmount = 372; // card width (350) + gap (24) approx
+    const scrollAmount = 374; // 350 card + 24 gap
 
     divPrev?.addEventListener('click', () => {
       track?.scrollBy({ left: -scrollAmount, behavior: 'smooth' });

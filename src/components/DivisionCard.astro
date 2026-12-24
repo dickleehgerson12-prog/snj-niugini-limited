@@ -6,9 +6,18 @@ export interface Props {
   slug: string;
   image?: string;
   status?: 'active' | 'under-development' | 'planned';
+  fixedHeight?: boolean;
 }
 
-const { title, summary, icon, slug, image, status = 'under-development' } = Astro.props;
+const {
+  title,
+  summary,
+  icon,
+  slug,
+  image,
+  status = 'under-development',
+  fixedHeight = false,
+} = Astro.props;
 
 const statusLabel =
   status === 'active'
@@ -20,7 +29,10 @@ const statusLabel =
 
 <a
   href={`/businesses/${slug}`}
-  class="group h-full w-full bg-brand-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col border border-gray-100 hover:border-brand-accent/40"
+  class:list={[
+    'group w-full bg-brand-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col border border-gray-100 hover:border-brand-accent/40',
+    fixedHeight ? 'h-[470px]' : 'h-full',
+  ]}
 >
   <!-- Split Header: Dark Icon Tab + Angled Edge + Image -->
   <div class="relative h-40 w-full overflow-hidden bg-brand-dark flex shrink-0">
@@ -48,21 +60,21 @@ const statusLabel =
   </div>
 
   <!-- Card Body -->
-  <div class="p-6 flex flex-col flex-grow">
-    <span class="inline-block self-start text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded mb-2.5">
+  <div class="p-6 flex flex-col flex-grow min-h-0">
+    <span class="inline-block self-start text-[10px] font-bold uppercase tracking-wider text-brand-accent bg-brand-accent/10 px-2.5 py-1 rounded mb-2.5 shrink-0">
       {statusLabel}
     </span>
 
-    <h3 class="text-lg font-extrabold text-brand-dark leading-snug group-hover:text-brand-accent transition-colors min-h-[2.75rem]">
+    <h3 class="text-lg font-extrabold text-brand-dark leading-snug group-hover:text-brand-accent transition-colors min-h-[3.25rem] line-clamp-2 shrink-0">
       {title}
     </h3>
 
-    <p class="mt-2 text-sm text-brand-text leading-relaxed flex-grow">
+    <p class="mt-2 text-sm text-brand-text leading-relaxed line-clamp-4">
       {summary}
     </p>
 
     <!-- Divider + Footer CTA pinned to bottom -->
-    <div class="mt-5 pt-4 border-t border-gray-200 flex items-center gap-3">
+    <div class="mt-auto pt-4 border-t border-gray-200 flex items-center gap-3 shrink-0">
       <span class="w-9 h-9 rounded-lg bg-brand-dark group-hover:bg-brand-accent flex items-center justify-center transition-colors shrink-0">
         <svg class="h-4 w-4 text-brand-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
